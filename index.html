@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Chemistry — Chemical Bonding | KLE Technological University</title>
+  <meta name="description" content="Chemical Bonding Simulation — Engineering Chemistry, KLE Technological University. Abhishek Yadav, USN: 01FE25BEC173" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800;900&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ══════════════════════════════════════
+       ROOT — Chemistry Theme
+    ══════════════════════════════════════ */
+    :root {
+      --bg-deep:     #030b14;
+      --bg-dark:     #060f1c;
+      --bg-card:     #080f1e;
+      --bg-panel:    #0c1525;
+      --bg-glass:    rgba(8,15,30,0.85);
+
+      /* Chemistry palette: deep lab blues + acid green + flask amber */
+      --chem-blue:   #1a6fcf;
+      --chem-azure:  #0ea5e9;
+      --chem-teal:   #06d6a0;
+      --chem-acid:   #b5f03b;
+      --chem-amber:  #f59e0b;
+      --chem-orange: #f97316;
+      --chem-red:    #ef4444;
+      --chem-purple: #8b5cf6;
+      --chem-violet: #a78bfa;
+      --chem-pink:   #ec4899;
+      --chem-gold:   #eab308;
+
+      --accent:      #0ea5e9;
+      --accent2:     #06d6a0;
+      --accent3:     #b5f03b;
+
+      --text-hd:     #ffffff;
+      --text-primary:#e8f4fd;
+      --text-secondary:#7fafc9;
+      --text-muted:  #3d6480;
+
+      --border:      rgba(14,165,233,0.18);
+      --border2:     rgba(6,214,160,0.15);
+      --glow-blue:   rgba(14,165,233,0.4);
+      --glow-teal:   rgba(6,214,160,0.35);
+      --glow-acid:   rgba(181,240,59,0.3);
+
+      --radius: 14px; --radius-sm: 8px; --radius-xs: 5px;
+
+      /* University colors */
+      --uni-maroon:  #7b1c1c;
+      --uni-gold:    #c9922a;
+      --uni-cream:   #f5e6c8;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: #020912;
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-size: 16px;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
+    ::-webkit-scrollbar-track { background: var(--bg-deep); }
+    ::-webkit-scrollbar-thumb { background: rgba(14,165,233,0.35); border-radius: 3px; }
+
+    /* ══════════════════════════════════════
+       RICH CHEMISTRY BACKGROUND
+    ══════════════════════════════════════ */
+    body::before {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 90% 70% at 15% 5%,  rgba(14,165,233,0.13) 0%, transparent 55%),
+        radial-gradient(ellipse 70% 90% at 85% 95%, rgba(6,214,160,0.10) 0%, transparent 55%),
+        radial-gradient(ellipse 60% 50% at 75% 20%, rgba(139,92,246,0.08) 0%, transparent 50%),
+        radial-gradient(ellipse 50% 60% at 30% 80%, rgba(249,115,22,0.06) 0%, transparent 50%),
+        linear-gradient(160deg, #020912 0%, #040e1c 40%, #03101a 70%, #020a10 100%);
+    }
+
+    /* Chemistry grid overlay */
+    body::after {
+      content: '';
+      position: fixed; inset: 0; z-index: 0; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(14,165,233,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(14,165,233,0.04) 1px, transparent 1px),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='139'%3E%3Cpath d='M40 96L0 72V24L40 0l40 24v48z' fill='none' stroke='rgba(14,165,233,0.055)' stroke-width='1'/%3E%3Cpath d='M40 139L0 115V67l40-24 40 24v48z' fill='none' stroke='rgba(14,165,233,0.055)' stroke-width='1'/%3E%3C/svg%3E");
+      background-size: 60px 60px, 60px 60px, 80px 139px;
+    }
+
+    /* Stars + animated bg canvas */
+    #stars { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+    #bg-anim { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.85; }
+
+    /* ══════════════════════════════════════
+       UNIVERSITY HEADER BAND
+    ══════════════════════════════════════ */
+    .uni-header {
+      position: relative; z-index: 20;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a0808 30%, #0a0a0a 100%);
+      border-bottom: 2px solid var(--uni-gold);
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .uni-logo-wrap {
+      flex-shrink: 0;
+      width: 76px; height: 76px;
+      background: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      padding: 6px;
+      box-shadow: 0 0 0 3px var(--uni-gold), 0 0 24px rgba(201,146,42,0.5);
+    }
+
+    .uni-logo-wrap img {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    /* Fallback shield logo drawn with CSS */
+    .uni-logo-fallback {
+      width: 64px; height: 64px;
+      background: linear-gradient(135deg, #7b1c1c, #c9922a);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px; color: white; font-weight: 900;
+      font-family: 'Playfair Display', serif;
+    }
+
+    .uni-info { flex: 1; }
+
+    .uni-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 3vw, 28px);
+      font-weight: 900;
+      color: var(--uni-cream);
+      letter-spacing: .04em;
+      line-height: 1.1;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 12px rgba(201,146,42,0.4);
+    }
+
+    .uni-tagline {
+      font-size: 13px;
+      color: var(--uni-gold);
+      font-weight: 600;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    .uni-divider {
+      width: 2px; height: 64px;
+      background: linear-gradient(to bottom, transparent, var(--uni-gold), transparent);
+      flex-shrink: 0;
+    }
+
+    .student-info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 28px;
+    }
+
+    @media (max-width: 700px) {
+      .student-info-grid { grid-template-columns: 1fr; }
+      .uni-divider { display: none; }
+    }
+
+    .si-item { display: flex; align-items: center; gap: 10px; }
+    .si-icon { font-size: 18px; flex-shrink: 0; }
+    .si-label { font-size: 12px; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+    .si-value { font-size: 17px; color: var(--text-primary); font-weight: 700; font-family: 'Outfit', sans-serif; }
+    .si-value.mono { font-family: 'JetBrains Mono', monospace; font-size: 15px; }
+
+    /* ══════════════════════════════════════
+       SUBJECT HEADER
+    ══════════════════════════════════════ */
+    .subject-header {
+      position: relative; z-index: 10;
+      background: linear-gradient(180deg, rgba(14,165,233,0.08) 0%, transparent 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 38px 24px 30px;
+      text-align: center;
+    }
+
+    .subject-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: rgba(14,165,233,0.12);
+      border: 1px solid rgba(14,165,233,0.35);
+      border-radius: 100px; padding: 8px 22px;
+      font-size: 14px; font-weight: 700; letter-spacing: .09em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 22px;
+    }
+
+    .subject-badge-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: sbdot 1.4s ease-in-out infinite; }
+    @keyframes sbdot { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.3;transform:scale(1.6)} }
+
+    .main-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(36px, 7vw, 76px);
+      font-weight: 900;
+      line-height: 1.05;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, #ffffff 0%, var(--accent) 45%, var(--accent2) 80%, var(--accent3) 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .main-subtitle {
+      font-size: clamp(16px, 2.2vw, 21px);
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 0 auto 28px;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    /* Stats strip */
+    .stats-strip {
+      display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 24px;
+    }
+    .stat-chip {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(14,165,233,0.08);
+      border: 1px solid rgba(14,165,233,0.25);
+      border-radius: 100px; padding: 10px 22px;
+    }
+    .stat-v { font-size: 22px; font-weight: 900; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+    .stat-l { font-size: 13px; color: var(--text-secondary); font-weight: 600; }
+
+    /* Periodic element decorations */
+    .periodic-deco {
+      position: absolute; top: 16px; right: 24px;
+      display: flex; gap: 8px; opacity: .35;
+    }
+    @media (max-width: 600px) { .periodic-deco { display: none; } }
+
+    .pe-box {
+      width: 52px; height: 52px;
+      border: 1px solid currentColor;
+      border-radius: 4px; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .pe-num { font-size: 9px; color: currentColor; font-weight: 600; }
+    .pe-sym { font-size: 20px; font-weight: 900; color: currentColor; line-height: 1; }
+    .pe-name { font-size: 7px; color: currentColor; }
+
+    /* ══════════════════════════════════════
+       TAB NAVIGATION
+    ══════════════════════════════════════ */
+    .tab-nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(3,11,20,0.95);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 22px;
+      display: flex; gap: 0; overflow-x: auto;
+    }
+    .tab-nav::-webkit-scrollbar { height: 0; }
+
+    .tnav-btn {
+      flex-shrink: 0;
+      padding: 18px 28px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 16px; font-weight: 700;
+      color: var(--text-muted);
+      background: none; border: none;
+      border-bottom: 3px solid transparent;
+      cursor: pointer; transition: all .2s;
+      white-space: nowrap; display: flex; align-items: center; gap: 9px;
+      letter-spacing: .02em;
+    }
+    .tnav-btn:hover { color: var(--text-primary); }
+    .tnav-btn.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+    /* ══════════════════════════════════════
+       CONTAINER
+    ══════════════════════════════════════ */
+    .container {
+      position: relative; z-index: 5;
+      max-width: 1340px; margin: 0 auto;
+      padding: 32px 20px 70px;
+    }
+    .tab-section { display: none; }
+    .tab-section.active { display: block; }
+
+    /* ══════════════════════════════════════
+       MOLECULE SELECTOR
+    ══════════════════════════════════════ */
+    .sec-hdr { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .sec-title {
+      font-size: 13px; font-weight: 800; letter-spacing: .12em;
+      text-transform: uppercase; color: var(--accent);
+    }
+
+    .mol-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(118px, 1fr));
+      gap: 12px; margin-bottom: 30px;
+    }
+
+    .mol-btn {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 12px 14px;
+      cursor: pointer; text-align: center;
+      transition: all .22s; overflow: hidden;
+      display: flex; flex-direction: column; align-items: center; gap: 5px;
+    }
+    .mol-btn::before {
+      content: ''; position: absolute; inset: 0;
+      background: var(--mg, linear-gradient(135deg,rgba(14,165,233,0.1),transparent));
+      opacity: 0; transition: opacity .22s; border-radius: inherit;
+    }
+    .mol-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(0,0,0,.5); }
+    .mol-btn:hover::before { opacity: 1; }
+    .mol-btn.active {
+      border-color: var(--mc, var(--accent));
+      box-shadow: 0 0 24px var(--mglow, rgba(14,165,233,.35)), inset 0 0 18px var(--mglow, rgba(14,165,233,.06));
+    }
+    .mol-btn.active::before { opacity: 1; }
+
+    /* Periodic-table-style molecule card */
+    .mol-atomic { font-size: 11px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+    .mol-formula { font-size: 24px; font-weight: 900; color: var(--text-hd); font-family: 'Playfair Display', serif; line-height: 1.1; }
+    .mol-name { font-size: 12px; color: var(--text-secondary); font-weight: 600; }
+    .mol-bond-tag {
+      font-size: 10px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase;
+      padding: 3px 9px; border-radius: 100px;
+      background: rgba(255,255,255,.05);
+      color: var(--mc, var(--accent)); border: 1px solid currentColor; opacity: .85;
+    }
+
+    /* ══════════════════════════════════════
+       SIMULATION LAYOUT
+    ══════════════════════════════════════ */
+    .sim-layout { display: grid; grid-template-columns: 1fr 360px; gap: 22px; align-items: start; }
+    @media (max-width: 900px) { .sim-layout { grid-template-columns: 1fr; } }
+
+    /* ══════════════════════════════════════
+       CANVAS CARD
+    ══════════════════════════════════════ */
+    .canvas-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .cv-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px;
+      background: linear-gradient(90deg, rgba(14,165,233,0.07), transparent);
+    }
+    .cv-title { display: flex; align-items: center; gap: 12px; }
+    .cv-title-text { font-size: 15px; font-weight: 700; color: var(--text-secondary); }
+    .mol-formula-big {
+      font-size: 26px; font-weight: 900;
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .ctrl-row { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .cbtn {
+      background: rgba(14,165,233,0.08);
+      border: 1px solid rgba(14,165,233,0.22);
+      border-radius: var(--radius-xs);
+      color: var(--text-primary);
+      padding: 9px 17px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      transition: all .18s; white-space: nowrap;
+    }
+    .cbtn:hover { background: rgba(14,165,233,0.18); border-color: var(--accent); }
+    .cbtn.on { background: rgba(6,214,160,0.12); border-color: var(--accent2); color: var(--accent2); }
+
+    #sim-canvas {
+      display: block; width: 100%; height: 430px; cursor: grab;
+      background: radial-gradient(ellipse at 40% 40%, #071525 0%, #030b14 100%);
+    }
+    #sim-canvas:active { cursor: grabbing; }
+
+    .drag-hint {
+      text-align: center; padding: 11px;
+      font-size: 14px; color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      letter-spacing: .04em;
+    }
+
+    /* Stage bar */
+    .stage-bar {
+      padding: 14px 20px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+      background: rgba(14,165,233,0.03);
+    }
+    .stage-lbl { font-size: 12px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: .09em; white-space: nowrap; }
+    .stage-steps { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; flex: 1; }
+    .sstep {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 13px; font-weight: 600;
+      padding: 5px 12px; border-radius: 100px;
+      background: rgba(255,255,255,.03);
+      color: var(--text-muted); border: 1px solid transparent;
+      transition: all .3s;
+    }
+    .sstep.active { background: rgba(14,165,233,0.12); border-color: rgba(14,165,233,.4); color: var(--accent); }
+    .sstep.done { background: rgba(6,214,160,.08); border-color: rgba(6,214,160,.3); color: var(--accent2); }
+    .sn { width: 18px; height: 18px; border-radius: 50%; background: currentColor; color: var(--bg-deep); display: flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 900; flex-shrink: 0; }
+
+    /* ══════════════════════════════════════
+       INFO PANEL
+    ══════════════════════════════════════ */
+    .info-panel { display: flex; flex-direction: column; gap: 14px; }
+
+    .icard {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+    }
+    .icard-h {
+      padding: 14px 18px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; gap: 11px;
+      background: linear-gradient(90deg, rgba(14,165,233,0.05), transparent);
+    }
+    .icard-icon {
+      width: 34px; height: 34px; border-radius: var(--radius-xs);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 17px; flex-shrink: 0;
+    }
+    .icard-title { font-size: 15px; font-weight: 800; color: var(--text-primary); letter-spacing: .03em; }
+    .icard-body { padding: 16px 18px; }
+
+    /* Props grid */
+    .props-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .prop-chip {
+      background: rgba(255,255,255,.028);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius-xs); padding: 12px 10px; text-align: center;
+    }
+    .pv { font-size: 17px; font-weight: 800; color: var(--text-hd); font-family: 'JetBrains Mono', monospace; margin-bottom: 3px; }
+    .pl { font-size: 11px; color: var(--text-secondary); font-weight: 600; text-transform: uppercase; letter-spacing: .07em; }
+
+    /* EN Scale */
+    .en-bar-wrap {
+      position: relative; height: 8px;
+      background: linear-gradient(to right, #1a6fcf, #0ea5e9, #06d6a0, #b5f03b, #f59e0b, #ef4444);
+      border-radius: 4px; margin: 8px 0 14px;
+    }
+    .en-marker {
+      position: absolute; top: -4px; width: 16px; height: 16px;
+      border-radius: 50%; border: 2px solid #fff;
+      transform: translateX(-50%); transition: left .5s ease;
+      box-shadow: 0 0 10px currentColor;
+    }
+    .en-labels { display: flex; justify-content: space-between; font-size: 11px; color: var(--text-muted); }
+    .en-atoms { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 10px; }
+    .en-atom-tag {
+      font-size: 13px; font-weight: 700;
+      padding: 5px 12px; border-radius: 100px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09);
+    }
+
+    /* Electron config */
+    .econf { display: flex; flex-direction: column; gap: 10px; }
+    .eatom { background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.05); border-radius: var(--radius-xs); padding: 11px 13px; }
+    .eatom-h { display: flex; align-items: center; justify-content: space-between; margin-bottom: 9px; }
+    .eatom-sym { font-size: 16px; font-weight: 800; font-family: 'Playfair Display', serif; }
+    .eatom-note { font-size: 12px; color: var(--text-muted); }
+    .shells { display: flex; gap: 10px; flex-wrap: wrap; }
+    .shell { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .shell-lbl { font-size: 9px; color: var(--text-muted); font-family: 'JetBrains Mono', monospace; }
+    .shell-dots { display: flex; gap: 2px; flex-wrap: wrap; max-width: 56px; }
+    .edot { width: 7px; height: 7px; border-radius: 50%; background: rgba(14,165,233,.5); border: 1px solid rgba(255,255,255,.1); }
+    .edot.shared { background: var(--accent2); animation: esh 1.2s ease-in-out infinite alternate; }
+    .edot.xferred { background: var(--chem-amber); animation: esh .7s ease-in-out infinite alternate; }
+    @keyframes esh { 0%{opacity:.5} 100%{opacity:1;box-shadow:0 0 6px currentColor} }
+
+    /* Energy diagram */
+    .energy-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .energy-lbl { font-size: 14px; color: var(--text-secondary); font-weight: 500; }
+    .energy-val { font-size: 15px; font-weight: 700; color: var(--accent); font-family: 'JetBrains Mono', monospace; }
+    input[type="range"] {
+      -webkit-appearance: none; width: 100%; height: 4px; border-radius: 2px; outline: none; cursor: pointer;
+      background: linear-gradient(to right, var(--chem-blue) 0%, var(--accent) var(--pct,50%), rgba(255,255,255,.08) var(--pct,50%));
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+      background: var(--accent); border: 2px solid var(--bg-deep);
+      box-shadow: 0 0 10px rgba(14,165,233,.7); cursor: pointer;
+    }
+    .energy-chart {
+      background: rgba(14,165,233,.03); border: 1px solid rgba(14,165,233,.1);
+      border-radius: var(--radius-xs); height: 90px; position: relative; overflow: hidden; margin-top: 10px;
+    }
+    #energy-canvas { width: 100%; height: 100%; }
+
+    /* Theory */
+    .theory-tabs { display: flex; gap: 4px; background: rgba(255,255,255,.04); border-radius: var(--radius-xs); padding: 4px; margin-bottom: 14px; }
+    .ttab { flex: 1; padding: 10px 8px; text-align: center; border-radius: 5px; font-size: 14px; font-weight: 700; color: var(--text-muted); cursor: pointer; transition: all .2s; }
+    .ttab.active { background: rgba(14,165,233,.16); color: var(--accent); }
+    .theory-text { font-size: 15px; color: var(--text-secondary); line-height: 1.85; }
+    .theory-text strong { color: var(--text-primary); }
+
+    /* Uses */
+    .uses-list { display: flex; flex-direction: column; gap: 8px; }
+    .use-item { display: flex; align-items: flex-start; gap: 12px; padding: 12px 13px; background: rgba(255,255,255,.025); border-radius: var(--radius-xs); border: 1px solid rgba(255,255,255,.05); }
+    .use-icon { font-size: 21px; flex-shrink: 0; }
+    .use-text { font-size: 14px; color: var(--text-secondary); line-height: 1.6; }
+    .use-text strong { color: var(--text-primary); font-size: 15px; display: block; margin-bottom: 3px; }
+
+    /* ══════════════════════════════════════
+       LEWIS TAB
+    ══════════════════════════════════════ */
+    .lewis-layout { display: grid; grid-template-columns: 1fr 320px; gap: 22px; align-items: start; }
+    @media (max-width: 820px) { .lewis-layout { grid-template-columns: 1fr; } }
+
+    #lewis-canvas {
+      display: block; width: 100%; height: 380px;
+      background: radial-gradient(ellipse at center, #071525 0%, #030b14 100%);
+    }
+
+    .lewis-info { display: flex; flex-direction: column; gap: 16px; }
+    .lewis-rules { font-size: 15px; color: var(--text-secondary); line-height: 2.0; }
+    .lewis-rules li { margin-bottom: 8px; padding-left: 4px; }
+    .lewis-rules strong { color: var(--text-primary); }
+
+    /* ══════════════════════════════════════
+       COMPARE TAB
+    ══════════════════════════════════════ */
+    .compare-selectors { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 540px) { .compare-selectors { grid-template-columns: 1fr; } }
+
+    .compare-sel-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+    .csel-label { font-size: 13px; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: .09em; margin-bottom: 12px; }
+    .csel-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 7px; }
+    .csel-btn {
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07);
+      border-radius: var(--radius-xs); padding: 10px 4px; cursor: pointer;
+      text-align: center; font-size: 15px; font-weight: 800;
+      color: var(--text-secondary); transition: all .2s;
+      font-family: 'Outfit', sans-serif;
+    }
+    .csel-btn:hover { border-color: rgba(14,165,233,.4); color: var(--text-primary); }
+    .csel-btn.active { background: rgba(14,165,233,.14); border-color: var(--accent); color: var(--accent); }
+
+    .compare-canvases { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 20px; }
+    @media (max-width: 600px) { .compare-canvases { grid-template-columns: 1fr; } }
+
+    .cmp-canvas-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .cmp-canvas-hdr { padding: 12px 16px; border-bottom: 1px solid var(--border); font-size: 16px; font-weight: 800; font-family: 'Outfit', sans-serif; }
+    .cmp-canvas { display: block; width: 100%; height: 200px; }
+
+    .compare-table { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .ctable { width: 100%; border-collapse: collapse; }
+    .ctable th { background: rgba(14,165,233,.07); padding: 14px 18px; font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--text-secondary); text-align: left; }
+    .ctable th:not(:first-child) { text-align: center; }
+    .ctable td { padding: 12px 18px; border-top: 1px solid rgba(255,255,255,.03); font-size: 14px; font-weight: 600; }
+    .ctable td:first-child { color: var(--text-muted); font-weight: 500; }
+    .ctable td:not(:first-child) { text-align: center; color: var(--text-primary); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
+    .ctable tr:hover td { background: rgba(255,255,255,.02); }
+    .diff-highlight { color: var(--accent) !important; }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer {
+      position: relative; z-index: 5;
+      text-align: center; padding: 28px 20px 40px;
+      border-top: 1px solid var(--border);
+      background: rgba(14,165,233,.03);
+    }
+    .footer-uni { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 800; color: var(--uni-cream); margin-bottom: 8px; }
+    .footer-detail { font-size: 15px; color: var(--text-muted); margin-bottom: 5px; }
+    .footer-mol { font-size: 13px; color: var(--text-muted); margin-top: 10px; }
+
+    @keyframes fadein { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+    .fade-in { animation: fadein .45s ease forwards; }
+  </style>
+</head>
+<body>
+<canvas id="bg-anim"></canvas>
+<canvas id="stars"></canvas>
+
+<!-- ══════════ UNIVERSITY HEADER ══════════ -->
+<div class="uni-header">
+  <div class="uni-logo-wrap">
+    <img
+      src="https://www.kletech.ac.in/images/logo.png"
+      alt="KLE Technological University Logo"
+      onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"
+    />
+    <div class="uni-logo-fallback" style="display:none">K</div>
+  </div>
+
+  <div class="uni-info">
+    <div class="uni-name">KLE Technological University</div>
+    <div class="uni-tagline">Hubli, Karnataka — NAAC A+ Accredited</div>
+  </div>
+
+  <div class="uni-divider"></div>
+
+  <div class="student-info-grid">
+    <div class="si-item">
+      <span class="si-icon">📚</span>
+      <div><div class="si-label">Subject</div><div class="si-value">Engineering Chemistry</div></div>
+    </div>
+    <div class="si-item">
+      <span class="si-icon">👤</span>
+      <div><div class="si-label">Name</div><div class="si-value">Abhishek Yadav</div></div>
+    </div>
+    <div class="si-item">
+      <span class="si-icon">🔢</span>
+      <div><div class="si-label">Roll No.</div><div class="si-value mono">1529</div></div>
+    </div>
+    <div class="si-item">
+      <span class="si-icon">🪪</span>
+      <div><div class="si-label">USN</div><div class="si-value mono">01FE25BEC173</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SUBJECT HEADER ══════════ -->
+<div class="subject-header">
+  <!-- Periodic element decorations -->
+  <div class="periodic-deco">
+    <div class="pe-box" style="color:var(--chem-blue)">
+      <div class="pe-num">6</div>
+      <div class="pe-sym">C</div>
+      <div class="pe-name">Carbon</div>
+    </div>
+    <div class="pe-box" style="color:var(--accent2)">
+      <div class="pe-num">8</div>
+      <div class="pe-sym">O</div>
+      <div class="pe-name">Oxygen</div>
+    </div>
+    <div class="pe-box" style="color:var(--chem-violet)">
+      <div class="pe-num">7</div>
+      <div class="pe-sym">N</div>
+      <div class="pe-name">Nitrogen</div>
+    </div>
+    <div class="pe-box" style="color:var(--chem-amber)">
+      <div class="pe-num">1</div>
+      <div class="pe-sym">H</div>
+      <div class="pe-name">Hydrogen</div>
+    </div>
+  </div>
+
+  <div class="subject-badge">
+    <span class="subject-badge-dot"></span>
+    TW/SL Assignment · Engineering Chemistry
+  </div>
+
+  <h1 class="main-title">⚛️ Chemical Bonding<br>Simulation</h1>
+
+  <p class="main-subtitle">
+    Explore covalent, polar covalent &amp; ionic bonding through immersive 3D molecular visualization,
+    Lewis dot structures &amp; side-by-side molecular comparison.
+  </p>
+
+  <div class="stats-strip">
+    <div class="stat-chip"><span class="stat-v">10</span><span class="stat-l">Molecules</span></div>
+    <div class="stat-chip"><span class="stat-v">3D</span><span class="stat-l">Interactive</span></div>
+    <div class="stat-chip"><span class="stat-v">3</span><span class="stat-l">Bond Types</span></div>
+    <div class="stat-chip"><span class="stat-v">∞</span><span class="stat-l">Rotatable</span></div>
+  </div>
+</div>
+
+<!-- ══════════ TAB NAV ══════════ -->
+<nav class="tab-nav" id="tab-nav">
+  <button class="tnav-btn active" onclick="switchTab('sim')" id="tn-sim">⚗️ 3D Simulation</button>
+  <button class="tnav-btn" onclick="switchTab('lewis')" id="tn-lewis">📐 Lewis Structures</button>
+  <button class="tnav-btn" onclick="switchTab('compare')" id="tn-compare">⚖️ Compare Molecules</button>
+</nav>
+
+<!-- ══════════ CONTAINER ══════════ -->
+<div class="container">
+
+  <!-- ═══════ TAB: SIMULATION ═══════ -->
+  <div id="section-sim" class="tab-section active">
+    <div class="sec-hdr">
+      <span class="sec-title">🔬 Select Molecule</span>
+      <span style="font-size:11px;color:var(--text-muted)">Drag the 3D canvas to rotate · Scroll to zoom</span>
+    </div>
+    <div class="mol-grid" id="sim-mol-grid"></div>
+
+    <div class="sim-layout">
+      <!-- 3D Canvas -->
+      <div class="canvas-card fade-in">
+        <div class="cv-header">
+          <div class="cv-title">
+            <span class="cv-title-text">3D Bonding Simulation —</span>
+            <span class="mol-formula-big" id="sim-mol-title">H₂</span>
+          </div>
+          <div class="ctrl-row">
+            <button class="cbtn" id="btn-play" onclick="togglePlay()">⏸ Pause</button>
+            <button class="cbtn" id="btn-speed" onclick="toggleSpeed()">⚡ 1×</button>
+            <button class="cbtn on" id="btn-autorot" onclick="toggleAutoRot()" title="Auto-rotate">🔄 Auto</button>
+            <button class="cbtn" onclick="downloadPNG()">📥 Save PNG</button>
+          </div>
+        </div>
+        <canvas id="sim-canvas"
+          onmousedown="onMouseDown(event)"
+          onmousemove="onMouseMove(event)"
+          onmouseup="onMouseUp()"
+          onmouseleave="onMouseUp()"
+          ontouchstart="onTouchStart(event)"
+          ontouchmove="onTouchMove(event)"
+          ontouchend="onMouseUp()">
+        </canvas>
+        <div class="drag-hint">🖱️ Click &amp; drag to rotate · Scroll to zoom · Select any molecule above</div>
+        <div class="stage-bar">
+          <span class="stage-lbl">Bond Stages:</span>
+          <div class="stage-steps" id="stage-steps"></div>
+        </div>
+      </div>
+
+      <!-- Info Panel -->
+      <div class="info-panel">
+
+        <div class="icard fade-in">
+          <div class="icard-h">
+            <div class="icard-icon" style="background:rgba(14,165,233,0.1)">📋</div>
+            <div class="icard-title">Molecule Properties</div>
+          </div>
+          <div class="icard-body">
+            <div class="props-grid" id="props-grid"></div>
+          </div>
+        </div>
+
+        <div class="icard fade-in">
+          <div class="icard-h">
+            <div class="icard-icon" style="background:rgba(245,158,11,0.1)">⚡</div>
+            <div class="icard-title">Electronegativity (Pauling Scale)</div>
+          </div>
+          <div class="icard-body">
+            <div>
+              <div class="en-bar-wrap" id="en-bar"></div>
+              <div class="en-labels"><span>0.7 (Fr)</span><span>4.0 (F)</span></div>
+              <div class="en-atoms" id="en-atoms"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="icard fade-in">
+          <div class="icard-h">
+            <div class="icard-icon" style="background:rgba(139,92,246,0.1)">🔮</div>
+            <div class="icard-title">Electron Configuration</div>
+          </div>
+          <div class="icard-body"><div class="econf" id="econf"></div></div>
+        </div>
+
+        <div class="icard fade-in">
+          <div class="icard-h">
+            <div class="icard-icon" style="background:rgba(6,214,160,0.1)">📈</div>
+            <div class="icard-title">Potential Energy Curve</div>
+          </div>
+          <div class="icard-body">
+            <div class="energy-row">
+              <span class="energy-lbl">Atomic Separation</span>
+              <span class="energy-val" id="sep-val">1.5 Å</span>
+            </div>
+            <input type="range" id="sep-slider" min="0" max="100" value="50" oninput="onSlider(this)" />
+            <div class="energy-chart"><canvas id="energy-canvas"></canvas></div>
+          </div>
+        </div>
+
+        <div class="icard fade-in">
+          <div class="icard-h">
+            <div class="icard-icon" style="background:rgba(14,165,233,0.1)">📚</div>
+            <div class="icard-title">Bond Theory</div>
+          </div>
+          <div class="icard-body">
+            <div class="theory-tabs">
+              <div class="ttab active" onclick="switchTheoryTab(0)">Overview</div>
+              <div class="ttab" onclick="switchTheoryTab(1)">Quantum</div>
+              <div class="ttab" onclick="switchTheoryTab(2)">Rules</div>
+            </div>
+            <div id="theory-content"></div>
+          </div>
+        </div>
+
+        <div class="icard fade-in">
+          <div class="icard-h">
+            <div class="icard-icon" style="background:rgba(6,214,160,0.1)">🌍</div>
+            <div class="icard-title">Real-World Applications</div>
+          </div>
+          <div class="icard-body"><div class="uses-list" id="uses-list"></div></div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ TAB: LEWIS STRUCTURES ═══════ -->
+  <div id="section-lewis" class="tab-section">
+    <div class="sec-hdr"><span class="sec-title">📐 Select Molecule for Lewis Structure</span></div>
+    <div class="mol-grid" id="lewis-mol-grid"></div>
+    <div class="lewis-layout">
+      <div class="canvas-card fade-in">
+        <div class="cv-header">
+          <div class="cv-title">
+            <span class="cv-title-text">Lewis Dot Structure —</span>
+            <span class="mol-formula-big" id="lewis-mol-title">H₂</span>
+          </div>
+          <button class="cbtn" onclick="downloadLewisPNG()">📥 Save PNG</button>
+        </div>
+        <canvas id="lewis-canvas"></canvas>
+        <div class="drag-hint">Lewis structure with bond order, lone pairs, formal charges &amp; geometry label</div>
+      </div>
+      <div class="lewis-info fade-in">
+        <div class="icard">
+          <div class="icard-h"><div class="icard-icon" style="background:rgba(245,158,11,0.1)">📋</div><div class="icard-title">Bond Summary</div></div>
+          <div class="icard-body"><div id="lewis-summary"></div></div>
+        </div>
+        <div class="icard">
+          <div class="icard-h"><div class="icard-icon" style="background:rgba(14,165,233,0.1)">📖</div><div class="icard-title">Lewis Structure Rules</div></div>
+          <div class="icard-body">
+            <ol class="lewis-rules">
+              <li><strong>Count</strong> total valence electrons for all atoms</li>
+              <li><strong>Connect atoms</strong> with single bonds (2e⁻ each)</li>
+              <li><strong>Complete octets</strong> on outer atoms using lone pairs</li>
+              <li><strong>Place remaining</strong> electrons on the central atom</li>
+              <li><strong>Form multiple bonds</strong> if central atom lacks octet</li>
+              <li><strong>Minimize formal charges</strong> by checking electron assignments</li>
+            </ol>
+          </div>
+        </div>
+        <div class="icard">
+          <div class="icard-h"><div class="icard-icon" style="background:rgba(139,92,246,0.1)">🎨</div><div class="icard-title">Legend</div></div>
+          <div class="icard-body" style="font-size:13px;color:var(--text-secondary);line-height:2.0">
+            <div>🟢 <strong style="color:var(--accent2)">Green dots</strong> — Shared / bonding electrons</div>
+            <div>🔵 <strong style="color:var(--accent)">Blue dots</strong> — Lone pair electrons</div>
+            <div>—&nbsp; Single bond = 2 electrons shared</div>
+            <div>═&nbsp; Double bond = 4 electrons shared</div>
+            <div>≡&nbsp; Triple bond = 6 electrons shared</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ TAB: COMPARE ═══════ -->
+  <div id="section-compare" class="tab-section">
+    <div class="compare-selectors">
+      <div class="compare-sel-card">
+        <div class="csel-label" style="color:var(--accent)">🔵 Molecule A</div>
+        <div class="csel-grid" id="cmp-a-grid"></div>
+      </div>
+      <div class="compare-sel-card">
+        <div class="csel-label" style="color:var(--chem-orange)">🟠 Molecule B</div>
+        <div class="csel-grid" id="cmp-b-grid"></div>
+      </div>
+    </div>
+    <div class="compare-canvases">
+      <div class="cmp-canvas-card">
+        <div class="cmp-canvas-hdr" id="cmp-a-title" style="color:var(--accent)">H₂O — Water</div>
+        <canvas class="cmp-canvas" id="cmp-a-canvas"></canvas>
+      </div>
+      <div class="cmp-canvas-card">
+        <div class="cmp-canvas-hdr" id="cmp-b-title" style="color:var(--chem-orange)">CO₂ — Carbon Dioxide</div>
+        <canvas class="cmp-canvas" id="cmp-b-canvas"></canvas>
+      </div>
+    </div>
+    <div class="compare-table">
+      <table class="ctable" id="cmp-table">
+        <thead>
+          <tr>
+            <th>Property</th>
+            <th id="cth-a" style="color:var(--accent)">Molecule A</th>
+            <th id="cth-b" style="color:var(--chem-orange)">Molecule B</th>
+          </tr>
+        </thead>
+        <tbody id="cmp-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div><!-- /container -->
+
+<footer>
+  <div class="footer-uni">KLE Technological University, Hubli</div>
+  <div class="footer-detail">📚 Engineering Chemistry &nbsp;|&nbsp; 👤 Abhishek Yadav &nbsp;|&nbsp; 🔢 Roll No: 1529 &nbsp;|&nbsp; 🪪 USN: 01FE25BEC173</div>
+  <div class="footer-detail" style="margin-top:4px">TW/SL Assignment — Chemical Bonding Simulation</div>
+  <div class="footer-mol">H₂ · O₂ · H₂O · CO₂ · NH₃ · CH₄ · NaCl · HCl · BF₃ · SO₂ &nbsp;|&nbsp; 3D Interactive · Lewis Structures · Compare</div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════
+   MOLECULE DATA
+═══════════════════════════════════════ */
+const MOL = {
+  H2:{
+    formula:'H₂',name:'Hydrogen',bondType:'Nonpolar Covalent',
+    color:'#0ea5e9',glow:'rgba(14,165,233,0.45)',
+    mg:'linear-gradient(135deg,rgba(14,165,233,0.14),rgba(6,214,160,0.05))',
+    atoms3d:[
+      {sym:'H',x:-0.37,y:0,z:0,r:0.53,color:'#7eb8ff',en:2.20},
+      {sym:'H',x:0.37,y:0,z:0,r:0.53,color:'#7eb8ff',en:2.20}
+    ],
+    bonds3d:[{a:0,b:1,order:1}],
+    stages:['Approach','Orbital Overlap','σ Bond Forms','Stable H₂'],
+    props:{bonds:1,length:'0.74 Å',angle:'—',dipole:'0.00 D',energy:'436 kJ/mol',geometry:'Linear',polarity:'Nonpolar',hybrid:'1s'},
+    en:[2.20,2.20],enDiff:'0.00',
+    theory:{
+      overview:`<strong>H₂</strong> is the simplest molecule. Two hydrogen atoms each donate one electron to form a <strong>nonpolar covalent σ bond</strong>. Since both atoms have identical electronegativity (χ = 2.20), electrons are shared perfectly equally — zero dipole moment.`,
+      quantum:`The 1s orbitals overlap end-on to form a <strong>bonding σ MO</strong> (lower energy) and an <strong>antibonding σ* MO</strong>. Both electrons fill the bonding MO, stabilizing the molecule. Bond Order = (2−0)/2 = <strong>1</strong>.`,
+      rules:`• <strong>Octet Rule:</strong> Each H achieves He configuration (2e⁻).\n• <strong>VSEPR:</strong> Linear — no lone pairs, no angle distortion.\n• <strong>ΔEN = 0.00:</strong> Equal sharing → perfectly nonpolar.`
+    },
+    econf:[
+      {sym:'H',Z:1,shells:[1],shared:[1],note:'Donates 1e⁻'},
+      {sym:'H',Z:1,shells:[1],shared:[1],note:'Donates 1e⁻'}
+    ],
+    uses:[
+      {icon:'🚀',title:'Rocket Fuel',text:'Liquid H₂ powers NASA rockets as high-energy cryogenic fuel combined with liquid O₂.'},
+      {icon:'⚡',title:'Fuel Cells',text:'Hydrogen fuel cells power electric vehicles — with water as the only emission.'},
+      {icon:'🌾',title:'Haber Process',text:'Reacts with N₂ over iron catalyst to produce NH₃ for fertilizers (Haber-Bosch process).'}
+    ]
+  },
+  O2:{
+    formula:'O₂',name:'Oxygen',bondType:'Nonpolar Covalent',
+    color:'#f472b6',glow:'rgba(244,114,182,0.45)',
+    mg:'linear-gradient(135deg,rgba(244,114,182,0.14),rgba(245,158,11,0.05))',
+    atoms3d:[
+      {sym:'O',x:-0.605,y:0,z:0,r:0.66,color:'#f87171',en:3.44},
+      {sym:'O',x:0.605,y:0,z:0,r:0.66,color:'#f87171',en:3.44}
+    ],
+    bonds3d:[{a:0,b:1,order:2}],
+    stages:['Approach','σ Bond Overlap','π Bond Overlap','O₂ Double Bond'],
+    props:{bonds:2,length:'1.21 Å',angle:'—',dipole:'0.00 D',energy:'498 kJ/mol',geometry:'Linear',polarity:'Nonpolar',hybrid:'sp²'},
+    en:[3.44,3.44],enDiff:'0.00',
+    theory:{
+      overview:`<strong>O₂</strong> has a <strong>double bond</strong> — one σ and one π. Each O contributes 2 bonding electrons and has 2 lone pairs. Despite being formed by electronegative atoms, the molecule is nonpolar (symmetric). O₂ is notably <strong>paramagnetic</strong>.`,
+      quantum:`MO theory predicts two electrons in degenerate π* antibonding orbitals, making O₂ paramagnetic (Lewis structure fails to predict this). Bond order = (8−4)/2 = <strong>2</strong>.`,
+      rules:`• <strong>Octet Rule:</strong> Each O gets 8e⁻ (2 bonding + 2 lone pairs).\n• <strong>VSEPR:</strong> Linear — no lone pairs on molecular axis.\n• <strong>Bond Order 2:</strong> Shorter & stronger than a single bond.`
+    },
+    econf:[
+      {sym:'O',Z:8,shells:[2,6],shared:[0,2],note:'2 lone pairs + 2 shared'},
+      {sym:'O',Z:8,shells:[2,6],shared:[0,2],note:'2 lone pairs + 2 shared'}
+    ],
+    uses:[
+      {icon:'🫁',title:'Cellular Respiration',text:'Every living cell uses O₂ to generate ATP energy via oxidative phosphorylation.'},
+      {icon:'🔥',title:'Combustion',text:'Supports combustion in engines, oxyacetylene welding, and steel manufacturing.'},
+      {icon:'🏥',title:'Medical Therapy',text:'Supplemental O₂ treats respiratory failure, hypoxia, and supports anesthesia.'}
+    ]
+  },
+  H2O:{
+    formula:'H₂O',name:'Water',bondType:'Polar Covalent',
+    color:'#06d6a0',glow:'rgba(6,214,160,0.45)',
+    mg:'linear-gradient(135deg,rgba(6,214,160,0.14),rgba(14,165,233,0.05))',
+    atoms3d:[
+      {sym:'O',x:0,y:0.12,z:0,r:0.66,color:'#f87171',en:3.44},
+      {sym:'H',x:-0.76,y:-0.59,z:0,r:0.53,color:'#7eb8ff',en:2.20},
+      {sym:'H',x:0.76,y:-0.59,z:0,r:0.53,color:'#7eb8ff',en:2.20}
+    ],
+    bonds3d:[{a:0,b:1,order:1},{a:0,b:2,order:1}],
+    stages:['Approach','O–H Bonds Form','Lone Pairs Repel','Bent 104.5°'],
+    props:{bonds:2,length:'0.96 Å',angle:'104.5°',dipole:'1.85 D',energy:'497 kJ/mol',geometry:'Bent',polarity:'Polar',hybrid:'sp³'},
+    en:[3.44,2.20,2.20],enDiff:'1.24',
+    theory:{
+      overview:`<strong>H₂O</strong> is the classic <strong>polar molecule</strong>. O (χ=3.44) pulls shared electrons away from H (χ=2.20), creating δ⁻ on O and δ⁺ on H. Net dipole = <strong>1.85 D</strong>. This polarity makes water the "universal solvent" essential for all biochemistry.`,
+      quantum:`Oxygen is <strong>sp³ hybridized</strong> — 4 equivalent hybrid orbitals. Two bond with H atoms; two hold lone pairs. Lone pair–lone pair repulsion is strongest, compressing H–O–H to <strong>104.5°</strong> (less than tetrahedral 109.5°).`,
+      rules:`• <strong>Octet Rule:</strong> O has 8e⁻; each H has 2e⁻.\n• <strong>VSEPR:</strong> Bent — 2 lone pairs on O distort from tetrahedral.\n• <strong>ΔEN = 1.24:</strong> Significantly polar O–H bonds.`
+    },
+    econf:[
+      {sym:'O',Z:8,shells:[2,6],shared:[0,2],note:'2 lone pairs, central'},
+      {sym:'H',Z:1,shells:[1],shared:[1],note:'Bonds with O'},
+      {sym:'H',Z:1,shells:[1],shared:[1],note:'Bonds with O'}
+    ],
+    uses:[
+      {icon:'💧',title:'Universal Solvent',text:'Dissolves more substances than any other liquid — essential for all biological reactions.'},
+      {icon:'⚡',title:'Hydroelectric Power',text:'Flowing water drives turbines generating ~16% of global electricity supply.'},
+      {icon:'🌡️',title:'Temperature Regulation',text:'High specific heat capacity makes water ideal for cooling systems and climate regulation.'}
+    ]
+  },
+  CO2:{
+    formula:'CO₂',name:'Carbon Dioxide',bondType:'Polar Covalent',
+    color:'#f97316',glow:'rgba(249,115,22,0.45)',
+    mg:'linear-gradient(135deg,rgba(249,115,22,0.14),rgba(245,158,11,0.05))',
+    atoms3d:[
+      {sym:'O',x:-1.16,y:0,z:0,r:0.66,color:'#f87171',en:3.44},
+      {sym:'C',x:0,y:0,z:0,r:0.77,color:'#9ca3af',en:2.55},
+      {sym:'O',x:1.16,y:0,z:0,r:0.66,color:'#f87171',en:3.44}
+    ],
+    bonds3d:[{a:0,b:1,order:2},{a:1,b:2,order:2}],
+    stages:['Approach','C=O σ Bonds','C=O π Bonds','Linear CO₂ 180°'],
+    props:{bonds:4,length:'1.16 Å',angle:'180°',dipole:'0.00 D',energy:'803 kJ/mol',geometry:'Linear',polarity:'Nonpolar*',hybrid:'sp'},
+    en:[3.44,2.55,3.44],enDiff:'0.89',
+    theory:{
+      overview:`<strong>CO₂</strong> has two C=O <strong>double bonds</strong>. Each is polar (ΔEN=0.89), but the molecule is <strong>linear and perfectly symmetric</strong> — dipoles cancel to give net dipole = 0. Despite polar bonds, CO₂ is a nonpolar molecule!`,
+      quantum:`Carbon uses <strong>sp hybridization</strong>: two sp orbitals form σ bonds with O atoms, while two unhybridized p orbitals form π bonds. Electrons are delocalized across the molecule via resonance.`,
+      rules:`• <strong>Octet Rule:</strong> C gets 8e⁻ (two double bonds); each O gets 8e⁻ (two lone pairs).\n• <strong>VSEPR:</strong> Linear — no lone pairs on C, perfect 180°.\n• <strong>Resonance:</strong> O=C=O ↔ ⁻O≡C–O⁺.`
+    },
+    econf:[
+      {sym:'O',Z:8,shells:[2,6],shared:[0,2],note:'2 lone pairs each'},
+      {sym:'C',Z:6,shells:[2,4],shared:[0,4],note:'sp hybridized central'},
+      {sym:'O',Z:8,shells:[2,6],shared:[0,2],note:'2 lone pairs each'}
+    ],
+    uses:[
+      {icon:'🌿',title:'Photosynthesis',text:'Plants absorb CO₂ + H₂O + light to produce glucose and O₂ — basis of all food chains.'},
+      {icon:'🧃',title:'Carbonated Drinks',text:'CO₂ dissolved under pressure creates the effervescence in sodas and sparkling water.'},
+      {icon:'🧯',title:'Fire Suppression',text:'CO₂ extinguishers smother fires by displacing oxygen without leaving any residue.'}
+    ]
+  },
+  NH3:{
+    formula:'NH₃',name:'Ammonia',bondType:'Polar Covalent',
+    color:'#8b5cf6',glow:'rgba(139,92,246,0.45)',
+    mg:'linear-gradient(135deg,rgba(139,92,246,0.14),rgba(236,72,153,0.05))',
+    atoms3d:[
+      {sym:'N',x:0,y:0.35,z:0,r:0.75,color:'#818cf8',en:3.04},
+      {sym:'H',x:0,y:-0.39,z:1.02,r:0.53,color:'#7eb8ff',en:2.20},
+      {sym:'H',x:0.88,y:-0.39,z:-0.51,r:0.53,color:'#7eb8ff',en:2.20},
+      {sym:'H',x:-0.88,y:-0.39,z:-0.51,r:0.53,color:'#7eb8ff',en:2.20}
+    ],
+    bonds3d:[{a:0,b:1,order:1},{a:0,b:2,order:1},{a:0,b:3,order:1}],
+    stages:['Approach','N–H Bonds Form','Lone Pair Repels','Pyramidal 107°'],
+    props:{bonds:3,length:'1.01 Å',angle:'107°',dipole:'1.47 D',energy:'391 kJ/mol',geometry:'Trigonal Pyramidal',polarity:'Polar',hybrid:'sp³'},
+    en:[3.04,2.20,2.20,2.20],enDiff:'0.84',
+    theory:{
+      overview:`<strong>NH₃</strong> has 3 polar N–H bonds and 1 lone pair on nitrogen. The lone pair causes <strong>trigonal pyramidal</strong> geometry (not flat). Dipole = <strong>1.47 D</strong>. NH₃ is a classic Lewis base — donating its lone pair to form coordinate bonds.`,
+      quantum:`Nitrogen uses <strong>sp³ hybridization</strong>: 3 hybrids bond with H, one holds the lone pair. The lone pair occupies more space than bonding pairs, compressing H–N–H to <strong>107°</strong>.`,
+      rules:`• <strong>Octet Rule:</strong> N has 8e⁻ (3 bonds + 1 lone pair × 2e⁻).\n• <strong>VSEPR:</strong> Pyramidal — lone pair causes deviation from 109.5°.\n• <strong>Lewis Base:</strong> N lone pair donated in coordination chemistry.`
+    },
+    econf:[
+      {sym:'N',Z:7,shells:[2,5],shared:[0,3],note:'1 lone pair + 3 bonds'},
+      {sym:'H',Z:1,shells:[1],shared:[1],note:'Bonds with N'},
+      {sym:'H',Z:1,shells:[1],shared:[1],note:'Bonds with N'},
+      {sym:'H',Z:1,shells:[1],shared:[1],note:'Bonds with N'}
+    ],
+    uses:[
+      {icon:'🌾',title:'Fertilizer Production',text:'Over 80% of manufactured ammonia is used to make nitrogen fertilizers feeding billions.'},
+      {icon:'❄️',title:'Industrial Refrigerant',text:'NH₃ is a highly efficient refrigerant used in large-scale industrial cold storage.'},
+      {icon:'🧹',title:'Household Cleaning',text:'Dilute ammonia solution is a highly effective glass and surface cleaner.'}
+    ]
+  },
+  CH4:{
+    formula:'CH₄',name:'Methane',bondType:'Nonpolar Covalent',
+    color:'#f59e0b',glow:'rgba(245,158,11,0.45)',
+    mg:'linear-gradient(135deg,rgba(245,158,11,0.14),rgba(6,214,160,0.05))',
+    atoms3d:[
+      {sym:'C',x:0,y:0,z:0,r:0.77,color:'#9ca3af',en:2.55},
+      {sym:'H',x:0.63,y:0.63,z:0.63,r:0.53,color:'#7eb8ff',en:2.20},
+      {sym:'H',x:-0.63,y:-0.63,z:0.63,r:0.53,color:'#7eb8ff',en:2.20},
+      {sym:'H',x:-0.63,y:0.63,z:-0.63,r:0.53,color:'#7eb8ff',en:2.20},
+      {sym:'H',x:0.63,y:-0.63,z:-0.63,r:0.53,color:'#7eb8ff',en:2.20}
+    ],
+    bonds3d:[{a:0,b:1,order:1},{a:0,b:2,order:1},{a:0,b:3,order:1},{a:0,b:4,order:1}],
+    stages:['Approach','4 C–H Bonds Form','sp³ Hybridization','Tetrahedral 109.5°'],
+    props:{bonds:4,length:'1.09 Å',angle:'109.5°',dipole:'0.00 D',energy:'414 kJ/mol',geometry:'Tetrahedral',polarity:'Nonpolar',hybrid:'sp³'},
+    en:[2.55,2.20,2.20,2.20,2.20],enDiff:'0.35',
+    theory:{
+      overview:`<strong>CH₄</strong> has 4 identical C–H bonds in a perfect <strong>tetrahedron</strong>. Since C and H have similar EN (ΔEN=0.35), bonds are nearly nonpolar. The symmetric geometry means all dipoles cancel: net dipole = 0.`,
+      quantum:`Carbon promotes one 2s → 2p, then undergoes <strong>sp³ hybridization</strong> to form 4 identical hybrid orbitals. Each overlaps with H's 1s orbital to form equivalent C–H σ bonds.`,
+      rules:`• <strong>Octet Rule:</strong> C gets 8e⁻; each H gets 2e⁻.\n• <strong>VSEPR:</strong> Tetrahedral — 4 bonds, 0 lone pairs → exactly 109.5°.\n• <strong>ΔEN = 0.35:</strong> Nearly nonpolar bonds, symmetric geometry.`
+    },
+    econf:[
+      {sym:'C',Z:6,shells:[2,4],shared:[0,4],note:'sp³ hybridized central'},
+      {sym:'H',Z:1,shells:[1],shared:[1],note:'×4, bonds with C'},
+      {sym:'H',Z:1,shells:[1],shared:[1],note:'×4, bonds with C'},
+      {sym:'H',Z:1,shells:[1],shared:[1],note:'×4, bonds with C'},
+      {sym:'H',Z:1,shells:[1],shared:[1],note:'×4, bonds with C'}
+    ],
+    uses:[
+      {icon:'🔥',title:'Natural Gas',text:'Methane is the primary component of natural gas, used for heating, cooking, and power.'},
+      {icon:'⚡',title:'Power Generation',text:'Burned in gas turbines to generate electricity with lower CO₂ emissions than coal.'},
+      {icon:'🧪',title:'Chemical Feedstock',text:'Starting material for producing H₂, methanol, syngas, and many organic compounds.'}
+    ]
+  },
+  NaCl:{
+    formula:'NaCl',name:'Sodium Chloride',bondType:'Ionic',
+    color:'#ef4444',glow:'rgba(239,68,68,0.45)',
+    mg:'linear-gradient(135deg,rgba(239,68,68,0.14),rgba(249,115,22,0.05))',
+    atoms3d:[
+      {sym:'Na',x:-1.18,y:0,z:0,r:1.02,color:'#fde68a',en:0.93},
+      {sym:'Cl',x:1.18,y:0,z:0,r:0.99,color:'#86efac',en:3.16}
+    ],
+    bonds3d:[{a:0,b:1,order:-1}],
+    stages:['Approach','e⁻ Transfer Na→Cl','Na⁺ & Cl⁻ Ions Form','Ionic Bond Stable'],
+    props:{bonds:1,length:'2.36 Å',angle:'—',dipole:'9.00 D',energy:'787 kJ/mol',geometry:'Ion Pair',polarity:'Ionic',hybrid:'—'},
+    en:[0.93,3.16],enDiff:'2.23',
+    theory:{
+      overview:`<strong>NaCl</strong> is the classic <strong>ionic compound</strong>. Sodium (χ=0.93) completely transfers its valence electron to chlorine (χ=3.16). Na⁺ and Cl⁻ ions are held by strong <strong>electrostatic attraction</strong>. ΔEN = 2.23 confirms ionic character (> 1.7 threshold).`,
+      quantum:`With ΔEN > 1.7, the bond is ionic. Na's 3s electron fully transfers to Cl's 3p shell. Na⁺ achieves neon configuration; Cl⁻ achieves argon configuration. In the solid crystal, each ion is surrounded by 6 oppositely charged ions (face-centered cubic lattice).`,
+      rules:`• <strong>Octet Rule:</strong> Na gives 1e⁻ → Na⁺ (8 outer e⁻); Cl gains 1e⁻ → Cl⁻ (8 outer e⁻).\n• <strong>ΔEN > 1.7:</strong> Defines the ionic bond threshold.\n• <strong>Crystal Lattice:</strong> Ions arrange in face-centered cubic NaCl structure.`
+    },
+    econf:[
+      {sym:'Na',Z:11,shells:[2,8,1],shared:[0,0,-1],note:'Loses 1e⁻ → Na⁺'},
+      {sym:'Cl',Z:17,shells:[2,8,7],shared:[0,0,1],note:'Gains 1e⁻ → Cl⁻'}
+    ],
+    uses:[
+      {icon:'🧂',title:'Table Salt',text:'Essential seasoning and food preservative used since ancient times worldwide.'},
+      {icon:'🏥',title:'Medical Saline',text:'0.9% NaCl solution used for IV fluids, wound irrigation, and contact lens care.'},
+      {icon:'🏭',title:'Chlor-alkali Industry',text:'Electrolysis of NaCl brine produces Cl₂ gas and NaOH — vital industrial chemicals.'}
+    ]
+  },
+  HCl:{
+    formula:'HCl',name:'Hydrogen Chloride',bondType:'Polar Covalent',
+    color:'#34d399',glow:'rgba(52,211,153,0.45)',
+    mg:'linear-gradient(135deg,rgba(52,211,153,0.14),rgba(14,165,233,0.05))',
+    atoms3d:[
+      {sym:'H',x:-0.63,y:0,z:0,r:0.53,color:'#7eb8ff',en:2.20},
+      {sym:'Cl',x:0.64,y:0,z:0,r:0.99,color:'#86efac',en:3.16}
+    ],
+    bonds3d:[{a:0,b:1,order:1}],
+    stages:['Approach','H–Cl σ Bond','Lone Pairs on Cl','Polar HCl δ⁺δ⁻'],
+    props:{bonds:1,length:'1.27 Å',angle:'—',dipole:'1.08 D',energy:'432 kJ/mol',geometry:'Linear',polarity:'Polar',hybrid:'sp³'},
+    en:[2.20,3.16],enDiff:'0.96',
+    theory:{
+      overview:`<strong>HCl</strong> has a significant <strong>polar covalent bond</strong> (ΔEN=0.96). Cl strongly attracts shared electrons, making it δ⁻ and H δ⁺. Dipole = 1.08 D. When dissolved in water, it fully ionizes to form <strong>hydrochloric acid (HCl(aq))</strong>.`,
+      quantum:`The H 1s orbital overlaps with Cl's sp³-hybridized orbital. Three lone pairs remain on Cl. The highly electronegative Cl nucleus pulls electron density strongly away from H, creating significant bond polarity.`,
+      rules:`• <strong>Octet Rule:</strong> Cl gets 8e⁻ (1 bond + 3 lone pairs); H gets 2e⁻.\n• <strong>VSEPR:</strong> Linear — just two atoms.\n• <strong>ΔEN = 0.96:</strong> Polar covalent (threshold: 0.4–1.7).`
+    },
+    econf:[
+      {sym:'H',Z:1,shells:[1],shared:[1],note:'Donates 1e⁻'},
+      {sym:'Cl',Z:17,shells:[2,8,7],shared:[0,0,1],note:'3 lone pairs on Cl'}
+    ],
+    uses:[
+      {icon:'🧪',title:'Hydrochloric Acid',text:'HCl(aq) is used to clean metals (pickling), produce PVC, and in gastric juice for digestion.'},
+      {icon:'🏭',title:'PVC Production',text:'Key raw material for producing polyvinyl chloride plastics used in pipes and packaging.'},
+      {icon:'💊',title:'pH Control',text:'Used in pharmaceutical manufacturing to precisely adjust pH of drug solutions.'}
+    ]
+  },
+  BF3:{
+    formula:'BF₃',name:'Boron Trifluoride',bondType:'Polar Covalent',
+    color:'#60a5fa',glow:'rgba(96,165,250,0.45)',
+    mg:'linear-gradient(135deg,rgba(96,165,250,0.14),rgba(139,92,246,0.05))',
+    atoms3d:[
+      {sym:'B',x:0,y:0,z:0,r:0.87,color:'#fde68a',en:2.04},
+      {sym:'F',x:1.31,y:0,z:0,r:0.64,color:'#a78bfa',en:3.98},
+      {sym:'F',x:-0.655,y:1.134,z:0,r:0.64,color:'#a78bfa',en:3.98},
+      {sym:'F',x:-0.655,y:-1.134,z:0,r:0.64,color:'#a78bfa',en:3.98}
+    ],
+    bonds3d:[{a:0,b:1,order:1},{a:0,b:2,order:1},{a:0,b:3,order:1}],
+    stages:['Approach','3 B–F Bonds Form','sp² Hybridization','Trigonal Planar 120°'],
+    props:{bonds:3,length:'1.31 Å',angle:'120°',dipole:'0.00 D',energy:'645 kJ/mol',geometry:'Trigonal Planar',polarity:'Nonpolar*',hybrid:'sp²'},
+    en:[2.04,3.98,3.98,3.98],enDiff:'1.94',
+    theory:{
+      overview:`<strong>BF₃</strong> has 3 highly polar B–F bonds (ΔEN=1.94, nearly ionic!), yet the molecule is <strong>nonpolar</strong> because the trigonal planar geometry makes all dipoles cancel symmetrically. B is an <strong>electron-deficient Lewis acid</strong> (only 6 electrons around B).`,
+      quantum:`Boron uses <strong>sp² hybridization</strong> — only 3 orbitals, leaving one empty p orbital. This makes BF₃ a strong Lewis acid: it accepts lone pairs into the empty p orbital. The three B–F bonds point at exactly 120°.`,
+      rules:`• <strong>Octet Rule Exception:</strong> B has only 6e⁻ — electron-deficient atom.\n• <strong>VSEPR:</strong> Trigonal planar — 3 bonds, 0 lone pairs → 120°.\n• <strong>Lewis Acid:</strong> Empty p orbital readily accepts lone pairs.`
+    },
+    econf:[
+      {sym:'B',Z:5,shells:[2,3],shared:[0,3],note:'sp² hybridized, Lewis acid'},
+      {sym:'F',Z:9,shells:[2,7],shared:[0,1],note:'3 lone pairs each'},
+      {sym:'F',Z:9,shells:[2,7],shared:[0,1],note:'3 lone pairs each'},
+      {sym:'F',Z:9,shells:[2,7],shared:[0,1],note:'3 lone pairs each'}
+    ],
+    uses:[
+      {icon:'⚗️',title:'Organic Catalyst',text:'BF₃ is a powerful Lewis acid catalyst in Friedel-Crafts reactions for organic synthesis.'},
+      {icon:'🔬',title:'Polymer Chemistry',text:'Used to initiate cationic polymerization of alkenes and epoxides.'},
+      {icon:'🧪',title:'Fluorination',text:'Fluorinating agent in production of specialty chemicals and pharmaceuticals.'}
+    ]
+  },
+  SO2:{
+    formula:'SO₂',name:'Sulfur Dioxide',bondType:'Polar Covalent',
+    color:'#f9a8d4',glow:'rgba(249,168,212,0.45)',
+    mg:'linear-gradient(135deg,rgba(249,168,212,0.14),rgba(245,158,11,0.05))',
+    atoms3d:[
+      {sym:'S',x:0,y:0.45,z:0,r:1.04,color:'#fde68a',en:2.58},
+      {sym:'O',x:-1.08,y:-0.45,z:0,r:0.66,color:'#f87171',en:3.44},
+      {sym:'O',x:1.08,y:-0.45,z:0,r:0.66,color:'#f87171',en:3.44}
+    ],
+    bonds3d:[{a:0,b:1,order:2},{a:0,b:2,order:2}],
+    stages:['Approach','S=O Bonds Form','Lone Pair on S','Bent SO₂ 119°'],
+    props:{bonds:4,length:'1.43 Å',angle:'119°',dipole:'1.63 D',energy:'532 kJ/mol',geometry:'Bent',polarity:'Polar',hybrid:'sp²'},
+    en:[2.58,3.44,3.44],enDiff:'0.86',
+    theory:{
+      overview:`<strong>SO₂</strong> is bent (119°) with 2 polar S=O double bonds and a lone pair on sulfur. Unlike CO₂ (linear), the lone pair on S makes SO₂ <strong>angular and polar</strong> (dipole = 1.63 D). SO₂ exhibits <strong>resonance</strong> between two equivalent structures.`,
+      quantum:`Sulfur uses <strong>sp² hybridization</strong>: two sp² orbitals form σ bonds with O atoms, one holds the lone pair, and the unhybridized p orbital forms delocalized π bonding. Resonance gives both S–O bonds bond order of ~1.5.`,
+      rules:`• <strong>Expanded Octet:</strong> S can have 10–12 electrons (period 3 element, available d orbitals).\n• <strong>VSEPR:</strong> Bent — lone pair on S compresses O–S–O to 119°.\n• <strong>Resonance:</strong> ⁻O–S=O ↔ O=S–O⁻ — both bonds equivalent by symmetry.`
+    },
+    econf:[
+      {sym:'S',Z:16,shells:[2,8,6],shared:[0,0,2],note:'1 lone pair, sp² central'},
+      {sym:'O',Z:8,shells:[2,6],shared:[0,2],note:'2 lone pairs each'},
+      {sym:'O',Z:8,shells:[2,6],shared:[0,2],note:'2 lone pairs each'}
+    ],
+    uses:[
+      {icon:'🍷',title:'Food Preservative',text:'SO₂ (E220) preserves wines and dried fruits by inhibiting microbial growth.'},
+      {icon:'🌧️',title:'Acid Rain Precursor',text:'Volcanic and industrial SO₂ reacts with atmospheric water to form H₂SO₄ (acid rain).'},
+      {icon:'📄',title:'Paper Bleaching',text:'Used in pulp and paper industry to bleach wood pulp before paper manufacturing.'}
+    ]
+  }
+};
+
+const MOL_KEYS = Object.keys(MOL);
+
+/* ═══════════════════════════════════════
+   STATE
+═══════════════════════════════════════ */
+let currentMol='H2', currentTab='sim', currentLewis='H2';
+let theoryTab=0, sliderVal=50;
+let playing=true, speedMult=1, autoRot=true;
+let rotX=0.3, rotY=0, zoom=1;
+let dragging=false, lastX=0, lastY=0;
+let stage=0, stageTimer=0, animT=0;
+let cmpA='H2O', cmpB='CO2', cmpRotA=0, cmpRotB=0;
+const particles=[];
+
+/* ═══════════════════════════════════════
+   STARFIELD
+═══════════════════════════════════════ */
+/* ═══════════════════════════════════════
+   ANIMATED BACKGROUND — Glow Blobs + Rings
+═══════════════════════════════════════ */
+(function(){
+  const bc=document.getElementById('bg-anim'), bx=bc.getContext('2d');
+  function rsz(){bc.width=innerWidth;bc.height=innerHeight;}
+  rsz();addEventListener('resize',rsz);
+
+  /* Animated glow blobs */
+  const BLOBS=[
+    {x:.15,y:.12,r:.38,col:'rgba(14,165,233,',sp:.0003,px:.00012,py:.00009},
+    {x:.80,y:.88,r:.32,col:'rgba(6,214,160,', sp:.0004,px:-.00009,py:-.00012},
+    {x:.72,y:.18,r:.28,col:'rgba(139,92,246,',sp:.0005,px:.00008,py:.00015},
+    {x:.28,y:.78,r:.24,col:'rgba(249,115,22,',sp:.0006,px:-.00015,py:.00008},
+    {x:.50,y:.50,r:.20,col:'rgba(14,165,233,',sp:.0007,px:.00006,py:-.00010},
+  ];
+  let bT=0;
+  let blobPhases=BLOBS.map(()=>Math.random()*Math.PI*2);
+
+  /* Floating molecular rings */
+  const RINGS=Array.from({length:8},(_,i)=>({
+    x:Math.random()*innerWidth, y:Math.random()*innerHeight,
+    r:30+Math.random()*50, sides:Math.random()<.5?6:5,
+    speed:.0004+Math.random()*.0006, phase:Math.random()*Math.PI*2,
+    dx:(Math.random()-.5)*.3, dy:(Math.random()-.5)*.3,
+    opacity:.04+Math.random()*.06,
+    col:[`rgba(14,165,233,`,`rgba(6,214,160,`,`rgba(139,92,246,`,`rgba(249,115,22,`][i%4]
+  }));
+
+  /* Shooting stars */
+  const shoots=[];
+  function spawnShoot(){
+    if(Math.random()<.015){
+      shoots.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight*.4,vx:4+Math.random()*6,vy:2+Math.random()*4,life:1,maxL:0.6+Math.random()*.4});
+    }
+  }
+
+  (function loop(){
+    bx.clearRect(0,0,bc.width,bc.height);
+    bT+=.008;
+
+    /* Glow blobs */
+    BLOBS.forEach((b,i)=>{
+      blobPhases[i]+=b.sp;
+      const ox=Math.sin(blobPhases[i]+b.px*10000)*0.07;
+      const oy=Math.cos(blobPhases[i]+b.py*10000)*0.07;
+      const cx=(b.x+ox)*bc.width, cy=(b.y+oy)*bc.height;
+      const radius=b.r*Math.min(bc.width,bc.height);
+      const grd=bx.createRadialGradient(cx,cy,0,cx,cy,radius);
+      const alpha=0.08+0.05*Math.sin(blobPhases[i]*2);
+      grd.addColorStop(0,b.col+alpha+')');
+      grd.addColorStop(0.4,b.col+(alpha*.5)+')');
+      grd.addColorStop(1,'rgba(0,0,0,0)');
+      bx.fillStyle=grd;
+      bx.beginPath();bx.arc(cx,cy,radius,0,Math.PI*2);bx.fill();
+    });
+
+    /* Molecular rings (hexagons/pentagons) */
+    RINGS.forEach(rg=>{
+      rg.x+=rg.dx;rg.y+=rg.dy;
+      if(rg.x<-100)rg.x=bc.width+100;
+      if(rg.x>bc.width+100)rg.x=-100;
+      if(rg.y<-100)rg.y=bc.height+100;
+      if(rg.y>bc.height+100)rg.y=-100;
+      rg.phase+=rg.speed;
+      bx.beginPath();
+      for(let i=0;i<=rg.sides;i++){
+        const a=rg.phase+(i/rg.sides)*Math.PI*2;
+        const px=rg.x+Math.cos(a)*rg.r, py=rg.y+Math.sin(a)*rg.r;
+        i===0?bx.moveTo(px,py):bx.lineTo(px,py);
+      }
+      bx.strokeStyle=rg.col+rg.opacity+')'; bx.lineWidth=1.5; bx.stroke();
+      /* Atom dots at vertices */
+      for(let i=0;i<rg.sides;i++){
+        const a=rg.phase+(i/rg.sides)*Math.PI*2;
+        bx.beginPath();bx.arc(rg.x+Math.cos(a)*rg.r,rg.y+Math.sin(a)*rg.r,2.5,0,Math.PI*2);
+        bx.fillStyle=rg.col+(rg.opacity*2)+')';bx.fill();
+      }
+    });
+
+    /* Shooting stars */
+    spawnShoot();
+    for(let i=shoots.length-1;i>=0;i--){
+      const s=shoots[i];
+      s.x+=s.vx;s.y+=s.vy;s.life-=0.018;
+      if(s.life<=0){shoots.splice(i,1);continue;}
+      const len=s.maxL*80;
+      const grd=bx.createLinearGradient(s.x-s.vx*4,s.y-s.vy*4,s.x,s.y);
+      grd.addColorStop(0,'rgba(255,255,255,0)');
+      grd.addColorStop(1,`rgba(200,230,255,${s.life*.7})`);
+      bx.beginPath();bx.moveTo(s.x-len,s.y-len*.5);bx.lineTo(s.x,s.y);
+      bx.strokeStyle=grd;bx.lineWidth=1.5;bx.stroke();
+    }
+
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ═══════════════════════════════════════
+   STARFIELD
+═══════════════════════════════════════ */
+(function(){
+  const c=document.getElementById('stars'), ctx=c.getContext('2d');
+  const stars=Array.from({length:320},()=>({
+    x:Math.random(),y:Math.random(),
+    r:Math.random()*1.6+0.2,
+    a:Math.random(),
+    da:(Math.random()-.5)*.006,
+    col:Math.random()<.8?'140,200,255':'200,230,255'
+  }));
+  function resize(){c.width=innerWidth;c.height=innerHeight;}
+  resize(); addEventListener('resize',resize);
+  (function loop(){
+    ctx.clearRect(0,0,c.width,c.height);
+    stars.forEach(s=>{
+      s.a=Math.max(.05,Math.min(1,s.a+s.da)); if(s.a<.08||s.a>.92)s.da=-s.da;
+      ctx.beginPath();ctx.arc(s.x*c.width,s.y*c.height,s.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(${s.col},${s.a})`;ctx.fill();
+    });
+    requestAnimationFrame(loop);
+  })();
+})();
+
+/* ═══════════════════════════════════════
+   3D MATH
+═══════════════════════════════════════ */
+function rotate3D(x,y,z,rx,ry){
+  let y1=y*Math.cos(rx)-z*Math.sin(rx), z1=y*Math.sin(rx)+z*Math.cos(rx);
+  let x2=x*Math.cos(ry)+z1*Math.sin(ry), z2=-x*Math.sin(ry)+z1*Math.cos(ry);
+  return[x2,y1,z2];
+}
+function project(x,y,z,fov,cx,cy,scale){
+  const d=fov/(z+fov);
+  return{x:x*d*scale+cx,y:y*d*scale+cy,z,d};
+}
+
+/* PARTICLES */
+function emit(x,y,color,n=16){
+  for(let i=0;i<n;i++){
+    const a=Math.random()*Math.PI*2,spd=Math.random()*3+1;
+    particles.push({x,y,vx:Math.cos(a)*spd,vy:Math.sin(a)*spd,r:Math.random()*4+2,color,life:1,decay:Math.random()*.025+.012});
+  }
+}
+function tickParticles(){
+  for(let i=particles.length-1;i>=0;i--){
+    const p=particles[i];
+    p.x+=p.vx;p.y+=p.vy;p.vx*=.93;p.vy*=.93;
+    p.life-=p.decay;if(p.life<=0)particles.splice(i,1);
+  }
+}
+function drawParticles(ctx){
+  particles.forEach(p=>{
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r*p.life,0,Math.PI*2);
+    const hex=Math.floor(p.life*200).toString(16).padStart(2,'0');
+    ctx.fillStyle=p.color+hex;
+    ctx.shadowColor=p.color;ctx.shadowBlur=10;ctx.fill();ctx.shadowBlur=0;
+  });
+}
+
+/* COLOR UTILS */
+function hex2rgb(h){return[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)]}
+function lighten(h,a){const[r,g,b]=hex2rgb(h);return`rgb(${Math.min(255,r+a)},${Math.min(255,g+a)},${Math.min(255,b+a)})`}
+function darken(h,a){const[r,g,b]=hex2rgb(h);return`rgb(${Math.max(0,r-a)},${Math.max(0,g-a)},${Math.max(0,b-a)})`}
+function hexAlpha(h,al){const[r,g,b]=hex2rgb(h);return`rgba(${r},${g},${b},${al})`}
+
+/* ═══════════════════════════════════════
+   3D RENDERING
+═══════════════════════════════════════ */
+function draw3DAtom(ctx,px,py,r,sym,color,depth,t){
+  const sz=r*depth*90;
+  const bright=Math.max(.4,depth);
+  const grd=ctx.createRadialGradient(px,py,sz*.1,px,py,sz*2.2);
+  grd.addColorStop(0,hexAlpha(color,.25*bright)); grd.addColorStop(1,'transparent');
+  ctx.fillStyle=grd; ctx.beginPath();ctx.arc(px,py,sz*2.2,0,Math.PI*2);ctx.fill();
+  const ag=ctx.createRadialGradient(px-sz*.3,py-sz*.3,0,px,py,sz);
+  ag.addColorStop(0,lighten(color,80)); ag.addColorStop(.5,color); ag.addColorStop(1,darken(color,50));
+  ctx.beginPath();ctx.arc(px,py,sz,0,Math.PI*2);ctx.fillStyle=ag;
+  ctx.shadowColor=color;ctx.shadowBlur=sz*.8*bright;ctx.fill();ctx.shadowBlur=0;
+  ctx.beginPath();ctx.arc(px-sz*.3,py-sz*.3,sz*.22,0,Math.PI*2);
+  ctx.fillStyle=`rgba(255,255,255,${.55*bright})`;ctx.fill();
+  const fSize=Math.max(8,Math.round(sz*.72));
+  ctx.fillStyle='#fff';ctx.font=`900 ${fSize}px Outfit`;
+  ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.shadowColor='rgba(0,0,0,.8)';ctx.shadowBlur=3;
+  ctx.fillText(sym,px,py+1);ctx.shadowBlur=0;
+}
+
+function draw3DBond(ctx,p1,p2,order,color,t){
+  if(order<=0)return;
+  const offsets=order===1?[0]:order===2?[-5,5]:[-9,0,9];
+  const dx=p2.x-p1.x,dy=p2.y-p1.y,len=Math.sqrt(dx*dx+dy*dy)||1;
+  const px=-dy/len,py=dx/len;
+  offsets.forEach(off=>{
+    const x1=p1.x+px*off*p1.d,y1=p1.y+py*off*p1.d;
+    const x2=p2.x+px*off*p2.d,y2=p2.y+py*off*p2.d;
+    const grd=ctx.createLinearGradient(x1,y1,x2,y2);
+    grd.addColorStop(0,hexAlpha(color,.9)); grd.addColorStop(.5,hexAlpha(color,1)); grd.addColorStop(1,hexAlpha(color,.9));
+    ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);
+    ctx.strokeStyle=grd;ctx.lineWidth=Math.max(2,4*(p1.d+p2.d)/2);ctx.lineCap='round';
+    ctx.shadowColor=color;ctx.shadowBlur=8;ctx.stroke();ctx.shadowBlur=0;
+  });
+}
+
+function drawIonicBond(ctx,p1,p2,t,color){
+  ctx.setLineDash([8,6]);
+  ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);
+  const grd=ctx.createLinearGradient(p1.x,p1.y,p2.x,p2.y);
+  grd.addColorStop(0,'#fde68a88');grd.addColorStop(1,'#86efac88');
+  ctx.strokeStyle=grd;ctx.lineWidth=3;ctx.shadowColor=color;ctx.shadowBlur=10;ctx.stroke();ctx.shadowBlur=0;ctx.setLineDash([]);
+  for(let i=1;i<6;i++){
+    const t2=(i/6+animT*.3)%1;
+    const ex=p1.x+(p2.x-p1.x)*t2,ey=p1.y+(p2.y-p1.y)*t2;
+    ctx.beginPath();ctx.arc(ex,ey,2.5,0,Math.PI*2);ctx.fillStyle='rgba(253,230,138,0.7)';ctx.fill();
+  }
+}
+
+function drawSharedE(ctx,p1,p2,count,color,t){
+  const mx=(p1.x+p2.x)/2,my=(p1.y+p2.y)/2;
+  const dx=p2.x-p1.x,dy=p2.y-p1.y,len=Math.sqrt(dx*dx+dy*dy)||1;
+  const px=-dy/len,py=dx/len,spread=16;
+  for(let i=0;i<count;i++){
+    const phase=(i/count)*Math.PI*2+t*3;
+    const ox=Math.cos(phase)*px*spread,oy=Math.cos(phase)*py*spread;
+    const ex=mx+ox+Math.sin(phase)*dx*.12;
+    const ey=my+oy+Math.sin(phase)*dy*.12;
+    ctx.beginPath();ctx.arc(ex,ey,4,0,Math.PI*2);
+    ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=10;ctx.fill();ctx.shadowBlur=0;
+  }
+}
+
+/* ═══════════════════════════════════════
+   MAIN SIM RENDER
+═══════════════════════════════════════ */
+const simCv=document.getElementById('sim-canvas');
+const simCtx=simCv.getContext('2d');
+
+function renderSim(){
+  const rect=simCv.parentElement.getBoundingClientRect();
+  simCv.width=rect.width;simCv.height=430;
+  const W=simCv.width,H=simCv.height;
+  simCtx.clearRect(0,0,W,H);
+  const mol=MOL[currentMol],t=animT,cx=W/2,cy=H/2,scale=95*zoom,fov=5;
+  const bg=simCtx.createRadialGradient(cx,cy,0,cx,cy,Math.min(W,H)*.45);
+  bg.addColorStop(0,hexAlpha(mol.color,.05));bg.addColorStop(1,'transparent');
+  simCtx.fillStyle=bg;simCtx.fillRect(0,0,W,H);
+
+  const projected=mol.atoms3d.map(a=>{
+    const[rx,ry,rz]=rotate3D(a.x,a.y,a.z,rotX,rotY);
+    const p=project(rx,ry,rz,fov,cx,cy,scale);
+    return{...p,atom:a};
+  });
+  const sorted=[...projected].sort((a,b)=>a.z-b.z);
+
+  mol.bonds3d.forEach(bond=>{
+    const p1=projected[bond.a],p2=projected[bond.b];
+    if(stage>=1){
+      if(bond.order===-1) drawIonicBond(simCtx,p1,p2,t,mol.color);
+      else{ draw3DBond(simCtx,p1,p2,bond.order,mol.color,t); if(stage>=2) drawSharedE(simCtx,p1,p2,bond.order*2,'#06d6a0',t); }
+    }
+  });
+
+  sorted.forEach(p=>{
+    const a=p.atom;
+    const appr=stage===0?0.7+(1-stageTimer/180)*0.3:1;
+    draw3DAtom(simCtx,p.x*appr+cx*(1-appr),p.y*appr+cy*(1-appr),a.r,a.sym,a.color,Math.max(.5,p.d),t);
+  });
+
+  if(stage>=3){
+    const isPolar=mol.bondType==='Polar Covalent';
+    if(isPolar){
+      let maxEN=0;
+      mol.atoms3d.forEach(a=>{if(a.en>maxEN)maxEN=a.en;});
+      mol.atoms3d.forEach((a,i)=>{
+        const p=projected[i];
+        const lbl=a.en>=maxEN?'δ⁻':'δ⁺',col=a.en>=maxEN?'#f87171':'#7eb8ff';
+        simCtx.font='bold 14px Outfit';simCtx.fillStyle=col;simCtx.textAlign='center';simCtx.textBaseline='middle';
+        simCtx.shadowColor=col;simCtx.shadowBlur=6;simCtx.fillText(lbl,p.x,p.y-46);simCtx.shadowBlur=0;
+      });
+    }
+    if(currentMol==='NaCl'){
+      const na=projected[0],cl=projected[1];
+      simCtx.font='bold 15px JetBrains Mono';simCtx.textAlign='center';simCtx.textBaseline='middle';
+      simCtx.fillStyle='#fde68a';simCtx.shadowColor='#fde68a';simCtx.shadowBlur=8;simCtx.fillText('Na⁺',na.x,na.y-52);
+      simCtx.fillStyle='#86efac';simCtx.shadowColor='#86efac';simCtx.fillText('Cl⁻',cl.x,cl.y-52);simCtx.shadowBlur=0;
+    }
+    simCtx.textAlign='center';simCtx.fillStyle=mol.color+'cc';
+    simCtx.font='bold 14px Outfit';simCtx.shadowColor=mol.color;simCtx.shadowBlur=8;
+    simCtx.fillText(mol.props.geometry+(mol.props.angle!=='—'?'  '+mol.props.angle:''),cx,H-30);
+    simCtx.shadowBlur=0;
+  }
+
+  if(animT<5&&!dragging){
+    simCtx.globalAlpha=Math.max(0,1-animT/5);
+    simCtx.fillStyle='rgba(14,165,233,0.5)';simCtx.font='13px Outfit';
+    simCtx.textAlign='center';simCtx.fillText('← drag to rotate in 3D →',cx,28);
+    simCtx.globalAlpha=1;
+  }
+
+  drawParticles(simCtx);
+
+  requestAnimationFrame(()=>{
+    if(!document.hidden){
+      if(playing){
+        animT+=0.012*speedMult;
+        tickParticles();
+        stageTimer+=speedMult;
+        if(stageTimer>230){
+          const mol2=MOL[currentMol];
+          stage=(stage+1)%mol2.stages.length;
+          stageTimer=0;updateStageBar();
+          mol2.bonds3d.forEach(b=>{
+            const p1=projected[b.a],p2=projected[b.b];
+            if(p1&&p2)emit((p1.x+p2.x)/2,(p1.y+p2.y)/2,mol2.color,14);
+          });
+        }
+        if(autoRot&&!dragging)rotY+=0.006*speedMult;
+      }
+      renderSim();
+    }
+  });
+}
+
+/* MOUSE/TOUCH */
+function onMouseDown(e){dragging=true;lastX=e.clientX;lastY=e.clientY;}
+function onMouseMove(e){if(!dragging)return;rotY+=(e.clientX-lastX)*.007;rotX+=(e.clientY-lastY)*.007;lastX=e.clientX;lastY=e.clientY;}
+function onMouseUp(){dragging=false;}
+simCv.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.4,Math.min(2.5,zoom-e.deltaY*.001));},{passive:false});
+function onTouchStart(e){if(e.touches.length===1){dragging=true;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;}e.preventDefault();}
+function onTouchMove(e){if(!dragging||!e.touches.length)return;rotY+=(e.touches[0].clientX-lastX)*.007;rotX+=(e.touches[0].clientY-lastY)*.007;lastX=e.touches[0].clientX;lastY=e.touches[0].clientY;e.preventDefault();}
+
+/* CONTROLS */
+function togglePlay(){playing=!playing;document.getElementById('btn-play').textContent=playing?'⏸ Pause':'▶ Play';}
+function toggleSpeed(){const s=[1,2,.5],l=['1×','2×','0.5×'];const i=s.indexOf(speedMult);speedMult=s[(i+1)%s.length];document.getElementById('btn-speed').textContent='⚡ '+l[(i+1)%s.length];}
+function toggleAutoRot(){autoRot=!autoRot;document.getElementById('btn-autorot').classList.toggle('on',autoRot);}
+function downloadPNG(){const l=document.createElement('a');l.download=currentMol+'_bonding.png';l.href=simCv.toDataURL();l.click();}
+function downloadLewisPNG(){const cv=document.getElementById('lewis-canvas');const l=document.createElement('a');l.download=currentLewis+'_lewis.png';l.href=cv.toDataURL();l.click();}
+
+/* ═══════════════════════════════════════
+   MOLECULE GRIDS
+═══════════════════════════════════════ */
+function buildMolGrid(gridId,selectFn,currentKey){
+  const g=document.getElementById(gridId);g.innerHTML='';
+  MOL_KEYS.forEach((k,idx)=>{
+    const m=MOL[k];
+    const btn=document.createElement('button');
+    btn.className='mol-btn'+(k===currentKey?' active':'');
+    btn.id=gridId+'-'+k;
+    btn.style.setProperty('--mc',m.color);btn.style.setProperty('--mglow',m.glow);btn.style.setProperty('--mg',m.mg);
+    btn.innerHTML=`<span class="mol-atomic">${idx+1}</span><span class="mol-formula">${m.formula}</span><span class="mol-name">${m.name}</span><span class="mol-bond-tag">${m.bondType.split(' ')[0]}</span>`;
+    btn.onclick=()=>selectFn(k);
+    g.appendChild(btn);
+  });
+}
+
+function selectSimMol(k){
+  currentMol=k;stage=0;stageTimer=0;
+  document.querySelectorAll('#sim-mol-grid .mol-btn').forEach(b=>b.classList.remove('active'));
+  const btn=document.getElementById('sim-mol-grid-'+k);if(btn)btn.classList.add('active');
+  document.getElementById('sim-mol-title').textContent=MOL[k].formula;
+  buildStageBar();buildInfoPanel();drawEnergyDiagram();
+}
+
+function selectLewisMol(k){
+  currentLewis=k;
+  document.querySelectorAll('#lewis-mol-grid .mol-btn').forEach(b=>b.classList.remove('active'));
+  const btn=document.getElementById('lewis-mol-grid-'+k);if(btn)btn.classList.add('active');
+  document.getElementById('lewis-mol-title').textContent=MOL[k].formula;
+  renderLewis(k);buildLewisSummary(k);
+}
+
+/* STAGE BAR */
+function buildStageBar(){
+  const mol=MOL[currentMol],bar=document.getElementById('stage-steps');bar.innerHTML='';
+  mol.stages.forEach((s,i)=>{
+    const el=document.createElement('div');
+    el.className='sstep'+(i===stage?' active':i<stage?' done':'');
+    el.id='ss'+i;
+    el.innerHTML=`<div class="sn">${i+1}</div>${s}`;
+    bar.appendChild(el);
+  });
+}
+function updateStageBar(){
+  MOL[currentMol].stages.forEach((_,i)=>{const el=document.getElementById('ss'+i);if(el)el.className='sstep'+(i===stage?' active':i<stage?' done':'');});
+}
+
+/* INFO PANEL */
+function buildInfoPanel(){
+  const mol=MOL[currentMol];
+  document.getElementById('props-grid').innerHTML=`
+    <div class="prop-chip"><div class="pv">${mol.props.bonds}</div><div class="pl">Bonds</div></div>
+    <div class="prop-chip"><div class="pv">${mol.props.length}</div><div class="pl">Bond Length</div></div>
+    <div class="prop-chip"><div class="pv">${mol.props.angle}</div><div class="pl">Bond Angle</div></div>
+    <div class="prop-chip"><div class="pv">${mol.props.dipole}</div><div class="pl">Dipole</div></div>
+    <div class="prop-chip"><div class="pv">${mol.props.energy}</div><div class="pl">Bond Energy</div></div>
+    <div class="prop-chip"><div class="pv">${mol.props.hybrid}</div><div class="pl">Hybridization</div></div>`;
+  buildENScale(mol);buildEConfig(mol);renderTheoryTab();
+  document.getElementById('uses-list').innerHTML=mol.uses.map(u=>`<div class="use-item"><span class="use-icon">${u.icon}</span><div class="use-text"><strong>${u.title}</strong>${u.text}</div></div>`).join('');
+}
+
+function buildENScale(mol){
+  const bar=document.getElementById('en-bar');
+  while(bar.firstChild)bar.removeChild(bar.firstChild);
+  mol.en.forEach((en,i)=>{
+    const pct=((en-0.7)/3.3)*100;
+    const a=mol.atoms3d[i];
+    const m=document.createElement('div');m.className='en-marker';
+    m.style.left=pct+'%';m.style.color=a.color;m.style.background=a.color;m.title=`${a.sym}: χ=${en}`;
+    bar.appendChild(m);
+  });
+  const seen=new Set();
+  document.getElementById('en-atoms').innerHTML=mol.atoms3d.map(a=>{
+    if(seen.has(a.sym))return'';seen.add(a.sym);
+    return`<span class="en-atom-tag" style="color:${a.color};border-color:${a.color}44">${a.sym}: χ=${a.en}</span>`;
+  }).join('')+`<span class="en-atom-tag" style="color:var(--chem-amber);border-color:rgba(245,158,11,.3)">ΔEN: ${mol.enDiff}</span>`;
+}
+
+function buildEConfig(mol){
+  const ec=document.getElementById('econf');ec.innerHTML='';
+  mol.econf.forEach(atom=>{
+    const div=document.createElement('div');div.className='eatom';
+    const color=mol.atoms3d.find(a=>a.sym===atom.sym)?.color||'#fff';
+    const shellNames=['K','L','M','N'];
+    let shellsHTML='';
+    atom.shells.forEach((cnt,si)=>{
+      const shared=atom.shared[si]||0;
+      let dots='';const absCnt=Math.abs(cnt);
+      for(let i=0;i<absCnt;i++){
+        const isShared=shared>0&&i>=absCnt-shared;
+        const isXferred=shared<0;
+        const cls='edot'+(isXferred?' xferred':isShared?' shared':'');
+        const col=`${color}55`;
+        dots+=`<div class="${cls}" style="${!isShared&&!isXferred?'background:'+col:''}"></div>`;
+      }
+      shellsHTML+=`<div class="shell"><div class="shell-lbl">${shellNames[si]}</div><div class="shell-dots">${dots}</div></div>`;
+    });
+    div.innerHTML=`<div class="eatom-h"><span class="eatom-sym" style="color:${color}">${atom.sym} (Z=${atom.Z})</span><span class="eatom-note">${atom.note}</span></div><div class="shells">${shellsHTML}</div>`;
+    ec.appendChild(div);
+  });
+}
+
+/* THEORY */
+function switchTheoryTab(i){
+  theoryTab=i;
+  document.querySelectorAll('.ttab').forEach((t,j)=>t.className='ttab'+(j===i?' active':''));
+  renderTheoryTab();
+}
+function renderTheoryTab(){
+  const mol=MOL[currentMol];const keys=['overview','quantum','rules'];
+  const text=mol.theory[keys[theoryTab]];
+  const lines=text.split('\n').map(l=>l.startsWith('•')?`<div style="margin-bottom:7px"><span style="color:var(--accent)">●</span> ${l.slice(1)}</div>`:`<p style="margin-bottom:8px">${l}</p>`).join('');
+  document.getElementById('theory-content').innerHTML=`<div class="theory-text">${lines}</div>`;
+}
+
+/* ENERGY */
+function drawEnergyDiagram(){
+  const cv=document.getElementById('energy-canvas');
+  const container=cv.parentElement;cv.width=container.offsetWidth||280;cv.height=container.offsetHeight||90;
+  const ctx=cv.getContext('2d');const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  const mol=MOL[currentMol];const ionic=mol.bondType==='Ionic';
+  ctx.strokeStyle=mol.color;ctx.lineWidth=2.5;ctx.shadowColor=mol.color;ctx.shadowBlur=6;ctx.beginPath();
+  for(let px=0;px<W;px++){
+    const r=(px/W)*4+.2;const r0=ionic?2.3:.9,De=.65,a=ionic?1.3:2.5;
+    const E=De*(1-Math.exp(-a*(r-r0)))**2-De;
+    const py=H*.5-E*H*.38-H*.08;
+    px===0?ctx.moveTo(px,Math.max(2,Math.min(H-2,py))):ctx.lineTo(px,Math.max(2,Math.min(H-2,py)));
+  }
+  ctx.stroke();ctx.shadowBlur=0;
+  const px2=sliderVal/100*W;const r=(sliderVal/100)*4+.2;
+  const r0=ionic?2.3:.9,De=.65,a=ionic?1.3:2.5;
+  const E=De*(1-Math.exp(-a*(r-r0)))**2-De;const py=H*.5-E*H*.38-H*.08;
+  ctx.beginPath();ctx.arc(px2,Math.max(4,Math.min(H-4,py)),5.5,0,Math.PI*2);
+  ctx.fillStyle='#fff';ctx.shadowColor=mol.color;ctx.shadowBlur=12;ctx.fill();ctx.shadowBlur=0;
+  ctx.fillStyle='rgba(14,165,233,.7)';ctx.font='9px Outfit';ctx.textAlign='left';ctx.fillText('Bond Energy: '+mol.props.energy,4,12);
+  ctx.fillStyle='rgba(100,150,180,.6)';ctx.textAlign='left';ctx.fillText('← Repulsion',4,H-4);
+  ctx.textAlign='right';ctx.fillText('Attraction →',W-4,H-4);
+}
+
+function onSlider(el){
+  sliderVal=parseInt(el.value);el.style.setProperty('--pct',sliderVal+'%');
+  const r=(sliderVal/100*4+.2).toFixed(2);document.getElementById('sep-val').textContent=r+' Å';
+  drawEnergyDiagram();
+}
+
+/* ═══════════════════════════════════════
+   LEWIS STRUCTURES
+═══════════════════════════════════════ */
+const lewisCv=document.getElementById('lewis-canvas');
+const lewisCtx=lewisCv.getContext('2d');
+
+function resizeLewis(){lewisCv.width=lewisCv.offsetWidth||500;lewisCv.height=380;}
+
+const LCOL={H:'#7eb8ff',C:'#9ca3af',N:'#818cf8',O:'#f87171',F:'#a78bfa',Na:'#fde68a',Cl:'#86efac',S:'#fde68a',B:'#fde68a'};
+
+function lwAtom(ctx,x,y,sym,charge){
+  ctx.font=`bold 20px 'Playfair Display', serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillStyle=LCOL[sym]||'#fff';ctx.shadowColor=LCOL[sym]||'#fff';ctx.shadowBlur=9;ctx.fillText(sym,x,y);ctx.shadowBlur=0;
+  if(charge){ctx.font='bold 12px Outfit';ctx.fillStyle='#fbbf24';ctx.shadowColor='#fbbf24';ctx.shadowBlur=6;ctx.fillText(charge,x+14,y-13);ctx.shadowBlur=0;}
+}
+function lwBond(ctx,x1,y1,x2,y2,order){
+  const dx=x2-x1,dy=y2-y1,len=Math.sqrt(dx*dx+dy*dy)||1;
+  const px=-dy/len,py=dx/len;
+  const offs=order===1?[0]:order===2?[-4,4]:[-8,0,8];
+  offs.forEach(off=>{
+    const sx=x1+px*off+dx*.18,sy=y1+py*off+dy*.18;
+    const ex=x2+px*off-dx*.18,ey=y2+py*off-dy*.18;
+    ctx.beginPath();ctx.moveTo(sx,sy);ctx.lineTo(ex,ey);
+    ctx.strokeStyle='#06d6a0';ctx.lineWidth=2.5;ctx.shadowColor='#06d6a0';ctx.shadowBlur=6;ctx.stroke();ctx.shadowBlur=0;
+  });
+}
+function lwLP(ctx,x,y,angle,gap=24){
+  const px=Math.cos(angle+Math.PI/2)*gap*.4,py=Math.sin(angle+Math.PI/2)*gap*.4;
+  const ex=Math.cos(angle)*gap,ey=Math.sin(angle)*gap;
+  [[-1,1],[1,1]].forEach(([s])=>{
+    ctx.beginPath();ctx.arc(x+ex+px*s,y+ey+py*s,3.5,0,Math.PI*2);
+    ctx.fillStyle='#0ea5e9';ctx.shadowColor='#0ea5e9';ctx.shadowBlur=8;ctx.fill();ctx.shadowBlur=0;
+  });
+}
+function lwLabel(ctx,text,cx,cy,color='rgba(14,165,233,0.8)'){
+  ctx.font=`bold 13px 'Outfit', sans-serif`;ctx.textAlign='center';ctx.fillStyle=color;ctx.fillText(text,cx,cy);
+}
+
+function renderLewis(key){
+  resizeLewis();
+  const W=lewisCv.width,H=lewisCv.height;const ctx=lewisCtx;ctx.clearRect(0,0,W,H);
+  const bg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.min(W,H)*.5);
+  bg.addColorStop(0,'#071525');bg.addColorStop(1,MOL[key].color.slice(0,7)+'0a');
+  ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const cx=W/2,cy=H/2;ctx.textBaseline='middle';
+
+  switch(key){
+    case'H2':lwAtom(ctx,cx-70,cy,'H');lwBond(ctx,cx-70,cy,cx+70,cy,1);lwAtom(ctx,cx+70,cy,'H');
+      lwLabel(ctx,'H — H   (Single Bond σ)',cx,cy+65);lwLabel(ctx,'Each H → duet (2e⁻)',cx,cy+84,'rgba(100,160,200,.7)');break;
+    case'O2':lwAtom(ctx,cx-80,cy,'O');lwBond(ctx,cx-80,cy,cx+80,cy,2);lwAtom(ctx,cx+80,cy,'O');
+      lwLP(ctx,cx-80,cy,Math.PI/2,26);lwLP(ctx,cx-80,cy,-Math.PI/2,26);lwLP(ctx,cx+80,cy,Math.PI/2,26);lwLP(ctx,cx+80,cy,-Math.PI/2,26);
+      lwLabel(ctx,'O ═ O   (Double Bond: 1σ + 1π)',cx,cy+65);lwLabel(ctx,'Each O has 2 lone pairs — Paramagnetic!',cx,cy+84,'rgba(100,160,200,.7)');break;
+    case'H2O':lwAtom(ctx,cx,cy-10,'O');lwBond(ctx,cx,cy-10,cx-70,cy+55,1);lwBond(ctx,cx,cy-10,cx+70,cy+55,1);
+      lwAtom(ctx,cx-70,cy+60,'H');lwAtom(ctx,cx+70,cy+60,'H');
+      lwLP(ctx,cx,cy-10,Math.PI*1.2,28);lwLP(ctx,cx,cy-10,Math.PI*1.8,28);
+      lwLabel(ctx,'H₂O — Bent, 104.5°',cx,cy+115);lwLabel(ctx,'2 lone pairs on O · μ = 1.85 D · Polar',cx,cy+134,'rgba(100,160,200,.7)');break;
+    case'CO2':lwAtom(ctx,cx-100,cy,'O');lwAtom(ctx,cx,cy,'C');lwAtom(ctx,cx+100,cy,'O');
+      lwBond(ctx,cx-100,cy,cx,cy,2);lwBond(ctx,cx,cy,cx+100,cy,2);
+      lwLP(ctx,cx-100,cy,Math.PI/2,26);lwLP(ctx,cx-100,cy,-Math.PI/2,26);lwLP(ctx,cx+100,cy,Math.PI/2,26);lwLP(ctx,cx+100,cy,-Math.PI/2,26);
+      lwLabel(ctx,'O ═ C ═ O   (Linear, 180°)',cx,cy+60);lwLabel(ctx,'Polar bonds, but dipoles cancel → nonpolar overall',cx,cy+78,'rgba(100,160,200,.7)');break;
+    case'NH3':lwAtom(ctx,cx,cy-20,'N');
+      lwBond(ctx,cx,cy-20,cx-65,cy+55,1);lwBond(ctx,cx,cy-20,cx,cy+75,1);lwBond(ctx,cx,cy-20,cx+65,cy+55,1);
+      lwAtom(ctx,cx-65,cy+60,'H');lwAtom(ctx,cx,cy+80,'H');lwAtom(ctx,cx+65,cy+60,'H');
+      lwLP(ctx,cx,cy-20,-Math.PI/2,28);
+      lwLabel(ctx,'NH₃ — Trigonal Pyramidal, 107°',cx,cy+125);lwLabel(ctx,'1 lone pair on N · μ = 1.47 D · Lewis Base',cx,cy+144,'rgba(100,160,200,.7)');break;
+    case'CH4':lwAtom(ctx,cx,cy,'C');
+      [[0,-80],[80,0],[0,80],[-80,0]].forEach(([dx,dy])=>{lwBond(ctx,cx,cy,cx+dx,cy+dy,1);lwAtom(ctx,cx+dx,cy+dy,'H');});
+      lwLabel(ctx,'CH₄ — Tetrahedral, 109.5°',cx,cy+125);lwLabel(ctx,'4 equivalent C–H bonds · μ = 0 · Nonpolar',cx,cy+144,'rgba(100,160,200,.7)');break;
+    case'NaCl':
+      ctx.strokeStyle='rgba(253,230,138,0.25)';ctx.lineWidth=1;ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(cx-80,cy,38,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+      ctx.strokeStyle='rgba(134,239,172,0.25)';ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(cx+85,cy,46,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);
+      lwAtom(ctx,cx-80,cy,'Na','+');lwAtom(ctx,cx+85,cy,'Cl','-');
+      [[0,-1],[0,1],[1,0]].forEach(([dx,dy])=>lwLP(ctx,cx+85,cy,Math.atan2(dy,dx),30));
+      ctx.beginPath();ctx.moveTo(cx-42,cy);ctx.lineTo(cx+36,cy);
+      ctx.strokeStyle='rgba(245,158,11,0.6)';ctx.lineWidth=2;ctx.shadowColor='#f59e0b';ctx.shadowBlur=8;ctx.stroke();ctx.shadowBlur=0;
+      ctx.font='10px Outfit';ctx.textAlign='center';ctx.fillStyle='rgba(245,158,11,.8)';ctx.fillText('e⁻ transfer',cx,cy-16);
+      lwLabel(ctx,'NaCl — Ionic Bond, ΔEN = 2.23',cx,cy+85);lwLabel(ctx,'Na⁺ (Ne config)  +  Cl⁻ (Ar config)',cx,cy+104,'rgba(100,160,200,.7)');break;
+    case'HCl':lwAtom(ctx,cx-70,cy,'H');lwBond(ctx,cx-70,cy,cx+60,cy,1);lwAtom(ctx,cx+70,cy,'Cl');
+      lwLP(ctx,cx+70,cy,Math.PI/2,28);lwLP(ctx,cx+70,cy,-Math.PI/2,28);lwLP(ctx,cx+70,cy,0,28);
+      lwLabel(ctx,'HCl — Polar Covalent, ΔEN = 0.96',cx,cy+70);lwLabel(ctx,'3 lone pairs on Cl · μ = 1.08 D · δ⁻ on Cl',cx,cy+88,'rgba(100,160,200,.7)');break;
+    case'BF3':lwAtom(ctx,cx,cy,'B');
+      [Math.PI/2,Math.PI*7/6,Math.PI*11/6].forEach(a=>{
+        const fx=cx+Math.cos(a)*90,fy=cy+Math.sin(a)*90;
+        lwBond(ctx,cx,cy,fx,fy,1);lwAtom(ctx,fx,fy,'F');
+        lwLP(ctx,fx,fy,a+Math.PI/2,26);lwLP(ctx,fx,fy,a-Math.PI/2,26);lwLP(ctx,fx,fy,a,28);
+      });
+      lwLabel(ctx,'BF₃ — Trigonal Planar, 120°',cx,cy+125);lwLabel(ctx,'B has only 6e⁻ (electron-deficient) · Lewis Acid',cx,cy+144,'rgba(100,160,200,.7)');break;
+    case'SO2':lwAtom(ctx,cx,cy,'S');lwBond(ctx,cx,cy,cx-80,cy+60,2);lwBond(ctx,cx,cy,cx+80,cy+60,2);
+      lwAtom(ctx,cx-80,cy+65,'O');lwAtom(ctx,cx+80,cy+65,'O');
+      lwLP(ctx,cx,cy,-Math.PI/2,28);lwLP(ctx,cx-80,cy+65,Math.PI*1.1,26);lwLP(ctx,cx-80,cy+65,Math.PI*.6,26);lwLP(ctx,cx+80,cy+65,Math.PI*1.9,26);lwLP(ctx,cx+80,cy+65,Math.PI*2.4,26);
+      lwLabel(ctx,'SO₂ — Bent, 119°  [Resonance structure]',cx,cy-72);lwLabel(ctx,'1 lone pair on S · μ = 1.63 D · Polar',cx,cy-92,'rgba(100,160,200,.7)');break;
+  }
+}
+
+function buildLewisSummary(k){
+  const mol=MOL[k];
+  document.getElementById('lewis-summary').innerHTML=`
+    <div style="display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--text-secondary)">
+      <div style="display:flex;justify-content:space-between"><span>Bond Type</span><strong style="color:${mol.color}">${mol.bondType}</strong></div>
+      <div style="display:flex;justify-content:space-between"><span>Geometry</span><strong style="color:var(--accent)">${mol.props.geometry}</strong></div>
+      <div style="display:flex;justify-content:space-between"><span>Bond Angle</span><strong style="color:var(--text-primary)">${mol.props.angle}</strong></div>
+      <div style="display:flex;justify-content:space-between"><span>Dipole Moment</span><strong style="color:var(--chem-gold)">${mol.props.dipole}</strong></div>
+      <div style="display:flex;justify-content:space-between"><span>Polarity</span><strong style="color:${mol.props.polarity==='Nonpolar'||mol.props.polarity.startsWith('Nonpolar')?'var(--accent)':'var(--chem-orange)'}">${mol.props.polarity}</strong></div>
+      <div style="display:flex;justify-content:space-between"><span>Hybridization</span><strong style="color:var(--chem-violet)">${mol.props.hybrid}</strong></div>
+    </div>`;
+}
+
+/* ═══════════════════════════════════════
+   TAB SWITCHING
+═══════════════════════════════════════ */
+function switchTab(t){
+  currentTab=t;
+  document.querySelectorAll('.tab-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tnav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('section-'+t).classList.add('active');
+  document.getElementById('tn-'+t).classList.add('active');
+  if(t==='lewis'){setTimeout(()=>{resizeLewis();renderLewis(currentLewis);},50);}
+  if(t==='compare'){setTimeout(renderCompare,50);}
+}
+
+/* ═══════════════════════════════════════
+   COMPARE
+═══════════════════════════════════════ */
+function buildCompareSelectors(){
+  ['a','b'].forEach(side=>{
+    const g=document.getElementById(`cmp-${side}-grid`);g.innerHTML='';
+    MOL_KEYS.forEach(k=>{
+      const m=MOL[k];const current=side==='a'?cmpA:cmpB;
+      const btn=document.createElement('button');
+      btn.className='csel-btn'+(k===current?' active':'');btn.id=`csel-${side}-${k}`;
+      btn.textContent=m.formula;btn.title=m.name;btn.onclick=()=>selectCompare(side,k);
+      g.appendChild(btn);
+    });
+  });
+}
+
+function selectCompare(side,k){
+  if(side==='a')cmpA=k;else cmpB=k;
+  document.querySelectorAll(`#cmp-${side}-grid .csel-btn`).forEach(b=>b.classList.remove('active'));
+  document.getElementById(`csel-${side}-${k}`).classList.add('active');
+  renderCompare();
+}
+
+let cmpFId;
+function renderCompare(){
+  const cvA=document.getElementById('cmp-a-canvas');
+  const cvB=document.getElementById('cmp-b-canvas');
+  cvA.width=cvA.offsetWidth||300;cvA.height=200;
+  cvB.width=cvB.offsetWidth||300;cvB.height=200;
+  document.getElementById('cmp-a-title').textContent=MOL[cmpA].formula+' — '+MOL[cmpA].name;
+  document.getElementById('cmp-b-title').textContent=MOL[cmpB].formula+' — '+MOL[cmpB].name;
+  document.getElementById('cth-a').textContent=MOL[cmpA].formula;
+  document.getElementById('cth-b').textContent=MOL[cmpB].formula;
+  const props=['bondType','props.geometry','props.angle','props.dipole','props.length','props.energy','props.hybrid','enDiff'];
+  const labels=['Bond Type','Geometry','Bond Angle','Dipole','Bond Length','Bond Energy','Hybridization','ΔEN'];
+  const tbody=document.getElementById('cmp-tbody');tbody.innerHTML='';
+  labels.forEach((lbl,i)=>{
+    const key=props[i];
+    const valA=key.includes('.')?MOL[cmpA][key.split('.')[0]][key.split('.')[1]]:MOL[cmpA][key];
+    const valB=key.includes('.')?MOL[cmpB][key.split('.')[0]][key.split('.')[1]]:MOL[cmpB][key];
+    const diff=valA!==valB;
+    tbody.innerHTML+=`<tr><td>${lbl}</td><td class="${diff?'diff-highlight':''}">${valA}</td><td class="${diff?'diff-highlight':''}">${valB}</td></tr>`;
+  });
+  if(cmpFId)cancelAnimationFrame(cmpFId);
+  function animC(){
+    cmpRotA+=0.012;cmpRotB+=0.012;
+    drawMini(cvA,cmpA,cmpRotA,'rgba(14,165,233,0.15)');
+    drawMini(cvB,cmpB,cmpRotB,'rgba(249,115,22,0.15)');
+    cmpFId=requestAnimationFrame(animC);
+  }
+  animC();
+}
+
+function drawMini(cv,key,rotAngle,tint){
+  const ctx=cv.getContext('2d');const W=cv.width,H=cv.height;ctx.clearRect(0,0,W,H);
+  const bg=ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,Math.min(W,H)*.5);
+  bg.addColorStop(0,tint);bg.addColorStop(1,'transparent');ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+  const mol=MOL[key],scale=55,fov=5,cx=W/2,cy=H/2;
+  const prj=mol.atoms3d.map(a=>{const[rx,ry,rz]=rotate3D(a.x,a.y,a.z,.3,rotAngle);return{...project(rx,ry,rz,fov,cx,cy,scale),atom:a};});
+  const sorted=[...prj].sort((a,b)=>a.z-b.z);
+  mol.bonds3d.forEach(bond=>{
+    const p1=prj[bond.a],p2=prj[bond.b];
+    if(bond.order>0){ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.strokeStyle=mol.color+'aa';ctx.lineWidth=bond.order===1?2:3.5;ctx.shadowColor=mol.color;ctx.shadowBlur=5;ctx.stroke();ctx.shadowBlur=0;}
+    else{ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.setLineDash([5,4]);ctx.strokeStyle='rgba(253,230,138,0.5)';ctx.lineWidth=1.5;ctx.stroke();ctx.setLineDash([]);}
+  });
+  sorted.forEach(p=>{
+    const a=p.atom;const sz=a.r*p.d*55;
+    const ag=ctx.createRadialGradient(p.x-sz*.3,p.y-.3*sz,0,p.x,p.y,sz);
+    ag.addColorStop(0,lighten(a.color,70));ag.addColorStop(1,darken(a.color,30));
+    ctx.beginPath();ctx.arc(p.x,p.y,sz,0,Math.PI*2);ctx.fillStyle=ag;ctx.shadowColor=a.color;ctx.shadowBlur=sz*.6*p.d;ctx.fill();ctx.shadowBlur=0;
+    ctx.font=`bold ${Math.max(7,Math.round(sz*.7))}px Outfit`;ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(a.sym,p.x,p.y);
+  });
+}
+
+/* ═══════════════════════════════════════
+   INIT
+═══════════════════════════════════════ */
+window.addEventListener('load',()=>{
+  buildMolGrid('sim-mol-grid',selectSimMol,currentMol);
+  buildMolGrid('lewis-mol-grid',selectLewisMol,currentLewis);
+  buildStageBar();buildInfoPanel();
+  const sl=document.getElementById('sep-slider');sl.style.setProperty('--pct','50%');
+  resizeLewis();renderLewis(currentLewis);buildLewisSummary(currentLewis);
+  buildCompareSelectors();
+  setTimeout(drawEnergyDiagram,100);
+  renderSim();
+});
+
+window.addEventListener('resize',()=>{
+  drawEnergyDiagram();
+  if(currentTab==='lewis'){resizeLewis();renderLewis(currentLewis);}
+});
+</script>
+</body>
+</html>
